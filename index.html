@@ -235,6 +235,23 @@ td .co{display:block;font-family:var(--font);font-size:11px;color:var(--muted2);
 .feed-line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
 .feed-dot{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
 .feed-dot i{width:7px;height:7px;border-radius:50%;background:var(--emerald);animation:pulse 1.6s infinite}
+/* Stock search + TradingView widgets (real market data) */
+.stock-search{display:flex;gap:8px;margin:14px 0 4px}
+.stock-search input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:11px;color:var(--text);font-family:var(--mono);font-size:14.5px;padding:10px 12px;outline:none;min-width:0;text-transform:uppercase}
+.stock-search input:focus{border-color:var(--emerald)}
+.stock-search input::placeholder{text-transform:none;font-family:var(--font);color:var(--muted2)}
+.sp-note{font-size:11.5px;color:var(--muted2);margin:10px 0 0}
+.tv-stack{display:grid;gap:20px}
+.tradingview-widget-container{width:100%}
+.tradingview-widget-container__widget{width:100%;height:100%}
+.tv-board{height:520px;margin-top:14px}
+.tv-chart{height:540px;margin-top:6px}
+@media(max-width:640px){.tv-board{height:460px}.tv-chart{height:430px}}
+.tv-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.tv-chip{border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--text);font-family:var(--mono);font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer}
+.tv-chip:hover{border-color:var(--emerald);color:var(--emerald)}
+.tv-now{font-family:var(--mono);font-size:13px;color:var(--muted);margin:14px 0 0}
+.tv-now b{color:var(--text)}
 /* Matrix */
 .matrix{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 @media(max-width:760px){.matrix{grid-template-columns:1fr}}
@@ -337,6 +354,11 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:34px 0 10px}
 .desk-clock{color:var(--text);letter-spacing:0;font-weight:700}
 .desk-close{background:transparent;border:1px solid var(--line);color:var(--muted);width:28px;height:28px;min-height:28px;border-radius:8px;cursor:pointer;font-size:13px;display:grid;place-items:center;flex:0 0 auto;padding:0}
 .desk-close:hover{color:var(--text);border-color:var(--line2)}
+.desk-hear-row{display:flex;padding:10px 14px 0}
+.desk-hear{display:inline-flex;align-items:center;gap:7px;background:var(--emerald);color:#04150D;border:0;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:800;font-family:var(--font);cursor:pointer;box-shadow:0 8px 20px rgba(0,229,155,.28);transition:background .18s,transform .18s}
+.desk-hear:hover{transform:translateY(-1px)}
+.desk-hear svg{width:15px;height:15px;flex:0 0 auto}
+.desk-hear.speaking{background:#E8EDF5}
 .desk-session{font-family:var(--mono);font-size:11px;color:var(--muted);padding:9px 14px 0}
 .desk-session.on{color:var(--emerald)}
 .desk-body{padding:8px 14px 2px}
@@ -370,6 +392,13 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:34px 0 10px}
 .chat-head .cs i{width:7px;height:7px;border-radius:50%;background:var(--emerald);display:inline-block}
 .chat-close{margin-left:auto;background:transparent;border:1px solid var(--line);color:var(--muted);width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:14px;display:grid;place-items:center;flex:0 0 auto}
 .chat-close:hover{color:var(--text);border-color:var(--line2)}
+.chat-voice{background:transparent;border:1px solid var(--line);color:var(--muted);width:32px;height:32px;min-height:32px;border-radius:9px;cursor:pointer;display:grid;place-items:center;flex:0 0 auto;padding:0}
+.chat-voice:hover{color:var(--text);border-color:var(--line2)}
+.chat-voice svg{width:17px;height:17px}
+.chat-voice .ic-on{display:none}
+.chat-voice.on{color:var(--emerald);border-color:rgba(0,229,155,.5);background:var(--emerald-dim)}
+.chat-voice.on .ic-off{display:none}
+.chat-voice.on .ic-on{display:block}
 .chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.55;word-break:break-word}
 .bot-row{display:flex;gap:8px;align-items:flex-start;align-self:flex-start;max-width:96%;width:auto}
@@ -592,34 +621,61 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:34px 0 10px}
 <section class="block" id="movers">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2>Pre-market movers — the momentum scan</h2>
-      <p>The scan a momentum trader runs at 4:00 AM: the session's top gainers, each with its +3% / −1.5% bracket already priced. Tap any row to load it into the bracket preview and the risk calculator. Prices refresh on a timer — this table is the demo feed inside the simulation.</p>
+      <h2>Top gainers &amp; stock charts — real market data</h2>
+      <p>The momentum scan, run on the real market: today's top percentage gainers on the board below, and a real exchange chart for any ticker you search — framed on the last week by default. This board and chart are live data from TradingView; the challenge tools elsewhere on this page are the simulation.</p>
     </div>
-    <div class="movers-grid">
-    <aside class="card card-pad lb-card reveal" aria-label="Top of the Desk — simulated session leaders">
-      <div class="lb-head">
-        <h3 style="margin:0">Top of the Desk</h3>
-        <span class="lb-tag">SIMULATED SESSION LEADERS</span>
+    <div class="tv-stack">
+      <div class="card card-pad reveal">
+        <div class="lb-head">
+          <h3 style="margin:0">Top gainers — today's top earners</h3>
+          <span class="lb-tag" style="color:var(--emerald);border-color:rgba(0,229,155,.45);background:var(--emerald-dim)">REAL DATA · TRADINGVIEW</span>
+        </div>
+        <p class="sub">The US market's biggest percentage gainers right now — real tickers, real prices, real % changes, streamed from the exchanges by TradingView. Nothing on this board is simulated.</p>
+        <div class="tradingview-widget-container tv-board">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-screener.js" async>
+          {
+            "width": "100%",
+            "height": 520,
+            "defaultColumn": "overview",
+            "defaultScreen": "top_gainers",
+            "market": "america",
+            "showToolbar": true,
+            "colorTheme": "dark",
+            "locale": "en",
+            "isTransparent": true
+          }
+          </script>
+        </div>
+        <p class="sp-note">Market data by TradingView. Tapping a row opens that stock on TradingView — to chart a ticker right here on this page, type it into the search below.</p>
       </div>
-      <p class="sub">The day's top simulated movers, ranked by % gain on the demo feed. Bracket status is read against the fixed +3% / −1.5% momentum bracket.</p>
-      <ol class="lb-list" id="lbList"></ol>
-      <p class="lb-note">Refreshes on the same timer as the movers table · every 4s</p>
-    </aside>
-    <div class="card card-pad reveal">
-      <div class="feed-line">
-        <span class="feed-dot"><i></i> Demo feed · refreshing every <span class="num">4s</span></span>
-        <span style="font-size:12.5px;color:var(--muted2)" class="num" id="feedUpdated">Updated just now</span>
+
+      <div class="card card-pad reveal">
+        <div class="lb-head">
+          <h3 style="margin:0">Stock chart — the last week</h3>
+          <span class="lb-tag" style="color:var(--emerald);border-color:rgba(0,229,155,.45);background:var(--emerald-dim)">REAL DATA · TRADINGVIEW</span>
+        </div>
+        <p class="sub">Search any ticker and its real chart loads here, opened on the 5-trading-day range — what the stock has done over the last week. Switch ranges or the symbol right inside the chart anytime.</p>
+        <form class="stock-search" id="stockSearch" role="search" style="margin-top:14px">
+          <input id="stockSearchInput" type="text" placeholder="Type a ticker — e.g. NVDA, AAPL, SENS" aria-label="Search a ticker symbol" autocomplete="off" spellcheck="false" maxlength="16"/>
+          <button class="btn btn-sm" type="submit">View chart</button>
+        </form>
+        <div class="tv-chips" aria-label="Popular tickers">
+          <button class="tv-chip" type="button" data-symbol="NASDAQ:NVDA">NVDA</button>
+          <button class="tv-chip" type="button" data-symbol="NASDAQ:AAPL">AAPL</button>
+          <button class="tv-chip" type="button" data-symbol="NASDAQ:TSLA">TSLA</button>
+          <button class="tv-chip" type="button" data-symbol="NASDAQ:AMD">AMD</button>
+          <button class="tv-chip" type="button" data-symbol="NASDAQ:MSFT">MSFT</button>
+          <button class="tv-chip" type="button" data-symbol="NASDAQ:AMZN">AMZN</button>
+          <button class="tv-chip" type="button" data-symbol="NASDAQ:META">META</button>
+          <button class="tv-chip" type="button" data-symbol="AMEX:SPY">SPY</button>
+        </div>
+        <p class="tv-now">Now charting: <b id="tvNowSymbol">NASDAQ:NVDA</b> · last 5 trading days (one week)</p>
+        <div class="tradingview-widget-container tv-chart" id="tvChartBox">
+          <div class="tradingview-widget-container__widget"></div>
+        </div>
+        <p class="sp-note">Real exchange data via TradingView. If a symbol can't be found, the chart says so itself — try adding the exchange, e.g. NYSE:GME or NASDAQ:NVDA.</p>
       </div>
-      <div class="table-scroll">
-        <table class="stack-table" aria-label="Simulated pre-market top gainers with bracket levels">
-          <thead><tr>
-            <th>Ticker</th><th>Last</th><th>Change</th><th>Volume</th><th>Take-profit +3%</th><th>Stop-loss −1.5%</th><th>Reward : Risk</th>
-          </tr></thead>
-          <tbody id="moversBody"></tbody>
-        </table>
-      </div>
-      <p style="font-size:12.5px;color:var(--muted2);margin:12px 0 0">Bracket levels are computed from the last price on every refresh: TP = last × 1.03 · SL = last × 0.985. Selecting a row syncs the bracket preview above and the calculator below.</p>
-    </div>
     </div>
   </div>
 </section>
@@ -822,6 +878,12 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:34px 0 10px}
     <span class="desk-live"><i></i>LIVE&nbsp;<span class="desk-clock" id="deskClock">--:-- ET</span></span>
     <button class="desk-close" id="deskClose" type="button" aria-label="Dismiss Momentum Desk">✕</button>
   </div>
+  <div class="desk-hear-row">
+    <button class="desk-hear" id="deskHear" type="button" aria-pressed="false" aria-label="Hear Momentum AI read this message aloud">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="dh-label">Tap to hear me</span>
+    </button>
+  </div>
   <div class="desk-session" id="deskSession">Pre-market window · 4:00–9:30 AM ET</div>
   <div class="desk-body">
     <div class="desk-typing" id="deskTyping" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -849,6 +911,10 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:34px 0 10px}
       <div class="ct">Momentum AI</div>
       <div class="cs"><i></i> Answers from this page's published rules</div>
     </div>
+    <button class="chat-voice" id="chatVoice" type="button" aria-label="Read Momentum AI replies aloud" aria-pressed="false" title="Read replies aloud">
+      <svg class="ic-off" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor"/><path d="m16 9.5 5 5m0-5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="ic-on" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.2 6a9 9 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
     <button class="chat-close" id="chatClose" type="button" aria-label="Close assistant">✕</button>
   </div>
   <div class="chat-tools" id="chatTools" aria-label="Trading co-pilot tools">
@@ -1077,7 +1143,8 @@ var MOVERS=[
 window.__simMovers=MOVERS; /* shared with the assistant co-pilot (same engine as the table + leaderboard) */
 var selectedTk="HKD";
 function renderMovers(changed){
-  var body=$("moversBody");body.innerHTML="";
+  var body=$("moversBody");if(!body)return; /* board is now TradingView's real-data widget; this engine only feeds the labeled sim Desk Feed + co-pilot */
+  body.innerHTML="";
   MOVERS.slice().sort(function(a,b){return b.chg-a.chg}).forEach(function(m){
     var tr=document.createElement("tr");
     if(m.tk===selectedTk)tr.className="selected";
@@ -1115,14 +1182,59 @@ function tickFeed(){
   });
   renderMovers(changed);
   refreshDeskFeedQueue();
-  feedSec=0;$("feedUpdated").textContent="Updated just now";
+  feedSec=0;var fu=$("feedUpdated");if(fu)fu.textContent="Updated just now";
   /* keep bracket/calc in sync for selected ticker */
   var sel=MOVERS.filter(function(m){return m.tk===selectedTk})[0];
   if(sel&&document.activeElement!==$("bracketEntry")){$("bracketEntry").value=sel.price.toFixed(2);updateBracket()}
 }
-setInterval(function(){feedSec+=1;if(feedSec===1)$("feedUpdated").textContent="Updated 1s ago";else $("feedUpdated").textContent="Updated "+feedSec+"s ago"},1000);
+setInterval(function(){feedSec+=1;var fu=$("feedUpdated");if(!fu)return;fu.textContent=feedSec===1?"Updated 1s ago":"Updated "+feedSec+"s ago"},1000);
 setInterval(tickFeed,4000);
 renderMovers(null);
+
+/* ---------- TradingView real-data chart (search + chips) ----------
+   The board above is TradingView's screener widget (top gainers,
+   real exchange data). This loader drives TradingView's advanced
+   real-time chart widget: every symbol shown is a real stock with
+   real market data — nothing here is simulated. Default framing is
+   the 5-trading-day range: what the stock did over the last week. */
+function loadTvChart(symbol){
+  var box=$("tvChartBox");if(!box)return;
+  box.innerHTML='<div class="tradingview-widget-container__widget"></div>';
+  var s=document.createElement("script");
+  s.type="text/javascript";s.async=true;
+  s.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+  s.textContent=JSON.stringify({
+    autosize:true,
+    symbol:symbol,
+    interval:"60",
+    range:"5D",
+    timezone:"America/New_York",
+    theme:"dark",
+    style:"1",
+    locale:"en",
+    allow_symbol_change:true,
+    withdateranges:true,
+    calendar:false,
+    support_host:"https://www.tradingview.com"
+  });
+  box.appendChild(s);
+  var now=$("tvNowSymbol");if(now)now.textContent=symbol;
+}
+loadTvChart("NASDAQ:NVDA");
+var tvSearch=$("stockSearch");
+if(tvSearch)tvSearch.addEventListener("submit",function(e){
+  e.preventDefault();
+  var q=$("stockSearchInput").value.trim().toUpperCase().replace(/[^A-Z0-9:.\-]/g,"");
+  if(!q)return;
+  loadTvChart(q);
+  showToast("Loading the real chart for "+q+" — last 5 trading days.");
+});
+document.querySelectorAll(".tv-chip").forEach(function(b){
+  b.addEventListener("click",function(){
+    loadTvChart(b.dataset.symbol);
+    showToast("Loading the real chart for "+b.dataset.symbol+" — last 5 trading days.");
+  });
+});
 
 /* ---------- Live Desk Feed + Top of the Desk ----------
    DeskFeed is the single entry point for the feed strip. Today its
@@ -1327,6 +1439,118 @@ var opened=false,picker=null; /* picker: {step:"plan"|"size", plan:"eval"|"month
 var flow=null; /* co-pilot flow: {type:"setup",idx,riskPct} | {type:"check",step,size,pnl,plannedRisk,best,total} */
 var lastCheckPnl=null;
 
+/* ---------- Voice (browser speech synthesis — no external service) ---------- */
+var synth=("speechSynthesis" in window)?window.speechSynthesis:null;
+var voiceOn=false,speakingNow=false,speechSeq=0,deskGreeting="";
+var deskHear=$("deskHear"),chatVoice=$("chatVoice");
+function pickVoice(){
+  if(!synth)return null;
+  var vs=[];try{vs=synth.getVoices()||[]}catch(e){}
+  var i,v;
+  for(i=0;i<vs.length;i++){v=vs[i];if(v.lang&&v.lang.toLowerCase()==="en-us")return v}
+  for(i=0;i<vs.length;i++){v=vs[i];if(v.lang&&v.lang.toLowerCase().indexOf("en")===0)return v}
+  return null;
+}
+if(synth){try{synth.onvoiceschanged=function(){pickVoice()}}catch(e){}}
+function plainText(html){var d=document.createElement("div");d.innerHTML=html;return (d.textContent||"").replace(/\s+/g," ").trim()}
+function updateVoiceUI(){
+  if(deskHear){
+    deskHear.classList.toggle("speaking",speakingNow);
+    deskHear.setAttribute("aria-pressed",speakingNow?"true":"false");
+    var lbl=deskHear.querySelector(".dh-label");if(lbl)lbl.textContent=speakingNow?"Tap to stop":"Tap to hear me";
+  }
+  if(chatVoice){
+    chatVoice.classList.toggle("on",voiceOn);
+    chatVoice.setAttribute("aria-pressed",voiceOn?"true":"false");
+  }
+}
+var speakTimer=null,watchdogTimer=null;
+function clearSpeechTimers(){
+  if(speakTimer){clearTimeout(speakTimer);speakTimer=null}
+  if(watchdogTimer){clearTimeout(watchdogTimer);watchdogTimer=null}
+}
+function stopSpeech(){
+  speechSeq++;
+  clearSpeechTimers();
+  if(synth){try{synth.cancel()}catch(e){}}
+  speakingNow=false;updateVoiceUI();
+}
+function speechChunks(text){
+  /* One long utterance gets cut off or wedged by some browsers
+     (Chrome drops speech around ~15s), so queue sentence-sized chunks. */
+  var parts=String(text).match(/[^.!?…]+[.!?…]*\s*/g)||[String(text)];
+  var chunks=[],cur="",i;
+  for(i=0;i<parts.length;i++){
+    if(cur&&(cur+parts[i]).length>180){chunks.push(cur);cur=parts[i]}
+    else{cur+=parts[i]}
+  }
+  if(cur.trim())chunks.push(cur);
+  return chunks.length?chunks:[String(text)];
+}
+function armWatchdog(seq,text){
+  if(watchdogTimer)clearTimeout(watchdogTimer);
+  var est=Math.min(45000,2500+text.length*130);
+  watchdogTimer=setTimeout(function(){
+    watchdogTimer=null;
+    if(seq!==speechSeq)return;
+    var busy=false;
+    try{busy=!!(synth&&(synth.speaking||synth.pending))}catch(e){}
+    if(!busy){speakingNow=false;updateVoiceUI()}
+    else armWatchdog(seq,text);
+  },est);
+}
+function speakText(text){
+  if(!synth||!text)return;
+  stopSpeech();
+  var seq=speechSeq;
+  var chunks=speechChunks(text);
+  speakingNow=true;updateVoiceUI();
+  armWatchdog(seq,text);
+  /* Speak on a short delay: speak() in the same tick as the cancel()
+     above is silently dropped on Chrome/Android — that is what left
+     her mute after the first tap. The delay plus resume() unwedges it. */
+  speakTimer=setTimeout(function(){
+    speakTimer=null;
+    if(seq!==speechSeq)return;
+    try{synth.resume()}catch(e){}
+    var queued=false;
+    chunks.forEach(function(c,i){
+      var u;
+      try{u=new SpeechSynthesisUtterance(c)}catch(e){return}
+      u.rate=1.0;u.lang="en-US";
+      var v=pickVoice();if(v)u.voice=v;
+      if(i===chunks.length-1){
+        var done=function(){if(seq===speechSeq){if(watchdogTimer){clearTimeout(watchdogTimer);watchdogTimer=null}speakingNow=false;updateVoiceUI()}};
+        u.onend=done;u.onerror=done;
+      }
+      try{synth.speak(u);queued=true}catch(e){}
+    });
+    if(!queued&&seq===speechSeq){
+      if(watchdogTimer){clearTimeout(watchdogTimer);watchdogTimer=null}
+      speakingNow=false;updateVoiceUI();
+    }
+  },90);
+}
+if(!synth){
+  if(deskHear)deskHear.style.display="none";
+  if(chatVoice)chatVoice.style.display="none";
+}else{
+  if(deskHear)deskHear.addEventListener("click",function(){
+    if(speakingNow){stopSpeech();return}
+    /* Hearing her once opts the whole session in: chat replies keep
+       reading aloud afterwards (the chat speaker toggle shows it and
+       can turn it back off). Without this, tapping any desk chip
+       stopped the speech and she stayed silent in the chat. */
+    voiceOn=true;updateVoiceUI();
+    var g=deskGreeting||(($("deskMsg")||{}).textContent||"");
+    if(g)speakText(g);
+  });
+  if(chatVoice)chatVoice.addEventListener("click",function(){
+    if(speakingNow)stopSpeech();
+    voiceOn=!voiceOn;updateVoiceUI();
+  });
+}
+
 /* ---------- Co-pilot data helpers (page's own simulated data only) ---------- */
 function fmt2(n){return "$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function fmtPct(v){return (v>=0?"+":"−")+Math.abs(v).toFixed(1)+"%"}
@@ -1366,6 +1590,7 @@ function addBot(html,actions){
   var t=document.createElement("div");t.className="msg bot typing";t.innerHTML="<i></i><i></i><i></i>";rowWrap.appendChild(av);rowWrap.appendChild(t);body.appendChild(rowWrap);scrollBody();
   setTimeout(function(){
     t.classList.remove("typing");t.innerHTML=html;scrollBody();
+    if(voiceOn)speakText(plainText(html));
     if(actions&&actions.length){
       var row=document.createElement("div");row.className="chat-actions";
       actions.forEach(function(a){
@@ -1752,6 +1977,7 @@ function readDeskState(){
   }catch(e){return fb}
 }
 function hideDesk(){
+  stopSpeech();
   deskDone=true;
   if(desk){desk.classList.remove("show");desk.setAttribute("aria-hidden","true")}
   fab.classList.remove("attention");
@@ -1764,6 +1990,7 @@ function showDesk(){
   if(panel.classList.contains("open")){scheduleDesk(900);return}
   deskShown=true;
   var st=readDeskState();
+  deskGreeting="You're pricing the "+sizeName(st.size)+" "+(st.plan==="eval"?"Evaluation":"Monthly Practice Pass")+": pass line "+fmt(st.target)+", daily loss limit "+fmt(st.daily)+", drawdown floor "+fmt(st.floor)+". Want me to run your risk numbers?";
   desk.classList.add("show");desk.setAttribute("aria-hidden","false");
   fab.classList.add("attention");
   try{deskTick();deskClockTimer=setInterval(deskTick,1000)}catch(e){}
@@ -1844,6 +2071,7 @@ window.addEventListener("scroll",deskNudge,{passive:true});
 document.addEventListener("touchstart",deskNudge,{passive:true});
 function setOpen(open){
   if(open)hideDesk();
+  if(!open)stopSpeech();
   panel.classList.toggle("open",open);
   panel.setAttribute("aria-hidden",open?"false":"true");
   fab.setAttribute("aria-label",open?"Close help assistant":"Open help assistant");
