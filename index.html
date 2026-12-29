@@ -302,6 +302,40 @@ td .co{display:block;font-family:var(--font);font-size:11px;color:var(--muted2);
 .why .n{font-family:var(--mono);font-size:40px;font-weight:800;letter-spacing:-.02em}
 .why p{color:var(--muted);font-size:14px;margin:8px 0 0}
 .why .src{font-size:11.5px;color:var(--muted2);margin-top:10px}
+/* Path to Funded ladder */
+.funded-steps{position:relative}
+.funded-steps::before{content:"";position:absolute;top:34px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,155,.45),rgba(77,163,255,.45),transparent);pointer-events:none}
+@media(max-width:960px){.funded-steps::before{display:none}}
+.step-card{position:relative;overflow:hidden}
+.step-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.step-num{width:52px;height:52px;border-radius:50%;background:var(--emerald);color:#04150D;font-family:var(--mono);font-size:19px;font-weight:800;display:grid;place-items:center;position:relative;z-index:1;box-shadow:0 0 0 6px var(--bg2),0 10px 24px rgba(0,229,155,.25);flex:0 0 auto}
+.step-card:nth-child(2) .step-num{background:#E8EDF5}
+.step-card:nth-child(3) .step-num{background:linear-gradient(135deg,var(--emerald),#4DA3FF)}
+.step-tag{font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);border:1px solid var(--line);padding:5px 8px;border-radius:999px;white-space:nowrap}
+.step-card h3{font-size:21px;margin:0 0 8px;letter-spacing:-.02em}
+.step-card>p{color:var(--muted);font-size:14.5px;margin:0}
+.step-list{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
+.step-list li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#C7D0DE;line-height:1.45}
+.step-list li svg{flex:0 0 auto;margin-top:2px}
+.step-list li b{color:var(--text)}
+.step-metric{margin-top:16px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:var(--radius-sm);padding:13px 14px}
+.step-metric .sm-v{font-family:var(--mono);font-size:24px;font-weight:800;color:var(--emerald);line-height:1}
+.step-metric .sm-l{font-size:12px;color:var(--muted);margin-top:5px}
+.payout-strip{margin-top:20px}
+.payout-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+@media(max-width:760px){.payout-grid{grid-template-columns:1fr 1fr}}
+.payout-cell{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px}
+.payout-cell .pv{font-family:var(--mono);font-size:22px;font-weight:800;color:var(--text)}
+.payout-cell .pv em{font-style:normal;color:var(--emerald)}
+.payout-cell .pl{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
+.split-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;margin-top:18px;background:rgba(255,255,255,.07)}
+.split-bar .you{background:var(--emerald);width:80%}
+.split-bar .us{background:rgba(255,255,255,.22);width:20%}
+.split-legend{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:7px}
+.split-legend b{color:var(--text)}
+.payout-example{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.payout-example .ex-math{font-family:var(--mono);color:var(--text);font-weight:700}
+.payout-example .ex-math span{color:var(--emerald)}
 /* FAQ */
 .faq{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
 .faq details{border-top:1px solid var(--line)}
@@ -457,6 +491,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:34px 0 10px}
     </a>
     <nav class="main" aria-label="Main">
       <a href="#challenge">Challenge</a>
+      <a href="#funded">Path to Funded</a>
       <a href="#visualizer">Rule Visualizer</a>
       <a href="#movers">Pre-Market Movers</a>
       <a href="#rules">Clear Rules</a>
@@ -543,6 +578,81 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:34px 0 10px}
       <span class="desk-feed-session" id="deskFeedSession">—</span>
       <p class="desk-feed-text" id="deskFeedText">Warming up the desk feed…</p>
       <span class="desk-feed-meta num" id="deskFeedMeta"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PATH TO FUNDED ============ -->
+<section class="block" id="funded">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Path to Funded</h2>
+      <p>Passing isn't the finish line — it's the doorway. Trade the evaluation well and you move to a funded account at the same size, then turn funded performance into real-money reward payouts. Three steps, defined upfront.</p>
+    </div>
+
+    <div class="grid-3 funded-steps reveal">
+      <!-- Step 1 -->
+      <div class="card card-pad hoverable step-card">
+        <div class="step-top"><span class="step-num">1</span><span class="step-tag">Evaluation</span></div>
+        <h3>Pass the Evaluation</h3>
+        <p>Prove the process on your challenge account. Hit the profit target while staying inside the drawdown rules — the same published rules you can preview in the configurator and visualizer on this page.</p>
+        <ul class="step-list">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#00E59B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>10% profit target</b> on every account size</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#00E59B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>8% static max drawdown</b> — floor set day one, never trails</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#00E59B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>4% daily loss limit</b> &amp; best day ≤ 40% of total profit</span></li>
+        </ul>
+        <div class="step-metric"><div class="sm-v num">10%</div><div class="sm-l">Target to pass — e.g. $2,500 on a $25K account</div></div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="card card-pad hoverable step-card">
+        <div class="step-top"><span class="step-num">2</span><span class="step-tag">Funded stage</span></div>
+        <h3>Get Funded</h3>
+        <p>Pass and you advance to a funded simulated account at the <b style="color:var(--text)">same size you qualified on</b> — $10K, $25K, $50K, or $100K. Same dashboard, same drawdown and daily-loss rules, now with payouts on the line.</p>
+        <ul class="step-list">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#00E59B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Same account size</b> — pass on $25K, trade funded on $25K</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#00E59B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Same rules carry over</b> — static floor &amp; daily limit still apply</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#00E59B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Every funded profit counts</b> toward your reward payouts</span></li>
+        </ul>
+        <div class="step-metric"><div class="sm-v num">$10K–$100K</div><div class="sm-l">Funded account sizes — matched to the evaluation you passed</div></div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="card card-pad hoverable step-card">
+        <div class="step-top"><span class="step-num">3</span><span class="step-tag">Reward payouts</span></div>
+        <h3>Get Paid</h3>
+        <p>Funded performance earns real money. Your reward payout is calculated from your funded simulated account's performance — you keep the trader's share, paid out in real dollars.</p>
+        <ul class="step-list">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#00E59B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>80% reward share</b> to you, the trader</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#00E59B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>First payout available day 14</b> on the funded account</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#00E59B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>$50 minimum payout</b> — request once your reward reaches it</span></li>
+        </ul>
+        <div class="step-metric"><div class="sm-v num">80%</div><div class="sm-l">Of funded profits paid to you as a real-money reward</div></div>
+      </div>
+    </div>
+
+    <!-- Payout terms strip -->
+    <div class="card card-pad payout-strip reveal">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap">
+        <div>
+          <h3 style="margin:0 0 4px">How funded payouts work</h3>
+          <p class="sub" style="margin:0;max-width:62ch">Payouts are based on your funded simulated account performance. Trade it profitably inside the rules, and your share is paid as a real-money reward — no separate trading account to open, no new rules to learn at the payout stage.</p>
+        </div>
+        <a class="btn btn-sm" href="#challenge">Start Step 1 — Pick your account</a>
+      </div>
+      <div class="payout-grid">
+        <div class="payout-cell"><div class="pv"><em>80%</em> / 20%</div><div class="pl">Reward split — 80% to the trader, 20% to the platform</div></div>
+        <div class="payout-cell"><div class="pv">Day <em>14</em></div><div class="pl">First payout becomes available on your funded account</div></div>
+        <div class="payout-cell"><div class="pv"><em>$50</em></div><div class="pl">Minimum payout — the smallest reward you can request</div></div>
+        <div class="payout-cell"><div class="pv">Same size</div><div class="pl">Funded account matches the evaluation size you passed</div></div>
+      </div>
+      <div class="split-bar" aria-hidden="true"><div class="you"></div><div class="us"></div></div>
+      <div class="split-legend"><span><b>80% — You</b> · trader reward share</span><span><b>20% — Platform</b></span></div>
+      <div class="payout-example">
+        <span>Worked example — how the math runs on a funded account:</span>
+        <span class="ex-math">$1,000 funded profit × 80% = <span>$800 reward payout</span></span>
+      </div>
+      <p style="font-size:12px;color:var(--muted2);margin:12px 0 0">Illustrative calculation only, using the published 80% share — not a promise of any individual result. Funded accounts are simulated accounts; reward payouts are real money paid on that simulated performance.</p>
     </div>
   </div>
 </section>
@@ -853,7 +963,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:34px 0 10px}
     <div class="foot-grid">
       <a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17l5-6 4 3 6-8" stroke="#04150D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6h4v4" stroke="#04150D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Momentum<em>Sim</em></span></a>
       <div class="foot-links">
-        <a href="#challenge">Challenge</a><a href="#visualizer">Rule Visualizer</a><a href="#movers">Pre-Market Movers</a><a href="#rules">Clear Rules</a><a href="#calculator">Risk Calculator</a><a href="#faq">FAQ</a>
+        <a href="#challenge">Challenge</a><a href="#funded">Path to Funded</a><a href="#visualizer">Rule Visualizer</a><a href="#movers">Pre-Market Movers</a><a href="#rules">Clear Rules</a><a href="#calculator">Risk Calculator</a><a href="#faq">FAQ</a>
       </div>
     </div>
     <div class="disclaimer">
