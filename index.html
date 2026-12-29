@@ -2081,6 +2081,9 @@ function answer(raw){
   /* topic chips/questions always escape an active co-pilot flow or picker,
      so e.g. "Session hours" never gets swallowed as a P&L answer */
   if((flow||picker)&&/session|hours|pricing|price|cost|drawdown|consistency|momentum mode|resets|reset|rules|faq|pick a plan|pick my plan|help me pick|check my trade|find a setup|ideas for today|cancel|never mind|stop|exit|menu|what time|schedule/.test(q)){flow=null;picker=null}
+  /* any non-numeric question also escapes the trade-check flow's number steps:
+     a P&L answer always contains a digit, a question usually does not */
+  if(flow&&flow.type==="check"&&!/\d/.test(raw)&&!/skip|none|configurator|use that|same/.test(q)&&q.trim()!=="no"){flow=null}
   /* co-pilot flows take priority while active */
   if(flow&&flow.type==="setup"){
     var rm=q.match(/risk\s*(\d+(?:\.\d+)?)\s*%?/);
