@@ -336,6 +336,27 @@ td .co{display:block;font-family:var(--font);font-size:11px;color:var(--muted2);
 .payout-example{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .payout-example .ex-math{font-family:var(--mono);color:var(--text);font-weight:700}
 .payout-example .ex-math span{color:var(--emerald)}
+/* Growth Track */
+.growth-wrap{margin-top:20px}
+.growth-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.growth-kicker{font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--emerald);background:var(--emerald-dim);border:1px solid rgba(0,229,155,.3);padding:5px 9px;border-radius:999px;white-space:nowrap}
+.growth-rules{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+@media(max-width:760px){.growth-rules{grid-template-columns:1fr 1fr}}
+.growth-rule{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px}
+.growth-rule .gr-l{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.growth-rule .gr-v{font-family:var(--mono);font-size:20px;font-weight:800;margin-top:4px;line-height:1.1}
+.growth-rule .gr-s{font-size:12px;color:var(--muted2);margin-top:4px;line-height:1.4}
+.growth-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+@media(max-width:960px){.growth-tiers{grid-template-columns:1fr}}
+.growth-tier{border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(255,255,255,.02);position:relative}
+.growth-tier.featured{border-color:rgba(0,229,155,.45);background:rgba(0,229,155,.05)}
+.growth-tier .gt-when{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.growth-tier.featured .gt-when{color:var(--emerald)}
+.growth-tier .gt-result{font-family:var(--mono);font-size:28px;font-weight:800;letter-spacing:-.02em;margin:8px 0 4px;line-height:1}
+.growth-tier .gt-result em{font-style:normal;color:var(--emerald)}
+.growth-tier p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.growth-auto{margin-top:16px;border:1px solid rgba(0,229,155,.35);background:var(--emerald-dim);border-radius:12px;padding:13px 14px;font-size:13.5px;color:#C7D0DE;line-height:1.5}
+.growth-auto b{color:var(--text)}
 /* FAQ */
 .faq{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
 .faq details{border-top:1px solid var(--line)}
@@ -492,6 +513,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:34px 0 10px}
     <nav class="main" aria-label="Main">
       <a href="#challenge">Challenge</a>
       <a href="#funded">Path to Funded</a>
+      <a href="#growth">Growth Track</a>
       <a href="#visualizer">Rule Visualizer</a>
       <a href="#movers">Pre-Market Movers</a>
       <a href="#rules">Clear Rules</a>
@@ -653,6 +675,58 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:34px 0 10px}
         <span class="ex-math">$1,000 funded profit × 80% = <span>$800 reward payout</span></span>
       </div>
       <p style="font-size:12px;color:var(--muted2);margin:12px 0 0">Illustrative calculation only, using the published 80% share — not a promise of any individual result. Funded accounts are simulated accounts; reward payouts are real money paid on that simulated performance.</p>
+    </div>
+
+    <!-- Growth Track — Scaling Plan -->
+    <div class="card card-pad growth-wrap reveal" id="growth">
+      <div class="growth-head">
+        <div>
+          <h3 style="margin:0 0 6px;font-size:22px;letter-spacing:-.02em">Growth Track — Scaling Plan</h3>
+          <p class="sub" style="margin:0;max-width:68ch">For funded accounts. Once you are funded, the account grows with you: every time you bank +10% profit on the funded account while staying inside the same drawdown and daily-loss rules, your funded account size steps up by 25% — automatically, up to a $100,000 ceiling.</p>
+        </div>
+        <span class="growth-kicker">For funded accounts</span>
+      </div>
+
+      <div class="growth-rules" aria-label="Scaling Plan rules">
+        <div class="growth-rule"><div class="gr-l">Milestone</div><div class="gr-v num">+10%</div><div class="gr-s">Bank +10% profit on your funded account to trigger a step-up</div></div>
+        <div class="growth-rule"><div class="gr-l">Step-up</div><div class="gr-v num">+25%</div><div class="gr-s">Funded account size grows by 25% at each milestone</div></div>
+        <div class="growth-rule"><div class="gr-l">Ceiling</div><div class="gr-v num">$100,000</div><div class="gr-s">Scaling stops at $100,000 — the maximum funded size</div></div>
+        <div class="growth-rule"><div class="gr-l">Rules stay on</div><div class="gr-v num" style="font-size:16px;line-height:1.25;padding-top:2px">8% drawdown · 4% daily</div><div class="gr-s">Same published rules as the Evaluation and funded stage — static drawdown floor and daily loss limit still apply at every size</div></div>
+      </div>
+
+      <h4 style="margin:22px 0 0;font-size:15px;letter-spacing:-.01em">How scaling works — worked example</h4>
+      <p style="margin:6px 0 0;color:var(--muted);font-size:13.5px;max-width:68ch">Start funded at $25,000. Bank +10%, step up 25%. Bank +10% again, step up again. Each milestone repeats the same way until the account reaches the $100,000 ceiling.</p>
+
+      <div class="growth-tiers">
+        <div class="growth-tier">
+          <div class="gt-when">Funded start</div>
+          <div class="gt-result num">$25,000</div>
+          <p>Your funded account size after passing the Evaluation — the size you qualified on.</p>
+        </div>
+        <div class="growth-tier featured">
+          <div class="gt-when">Bank +10% · Step 1</div>
+          <div class="gt-result num">$31,250</div>
+          <p>Bank <b style="color:var(--text)">+10% profit</b> inside the drawdown and daily-loss rules and the account steps up <b style="color:var(--text)">25%</b> — $25,000 → $31,250.</p>
+        </div>
+        <div class="growth-tier">
+          <div class="gt-when">Bank +10% again · Step 2</div>
+          <div class="gt-result num">$39,000</div>
+          <p>Bank another <b style="color:var(--text)">+10%</b> and it steps up again — $31,250 → $39,000. Further +10% milestones keep stepping the size up toward <b style="color:var(--text)">$100,000</b>.</p>
+        </div>
+      </div>
+
+      <div class="growth-auto"><b>Automatic at every milestone:</b> when your funded balance shows +10% banked profit and you have stayed inside the 8% drawdown and 4% daily-loss rules, the 25% step-up applies to your funded account size. The dashboard tracks the balance and the rules — the same instant status used for the Evaluation and funded stage.</div>
+
+      <div style="margin-top:18px;padding-top:18px;border-top:1px solid var(--line)">
+        <h4 style="margin:0 0 4px;font-size:15px">Same payout program as you scale</h4>
+        <p style="margin:0;color:var(--muted);font-size:13.5px;max-width:68ch">Scaling does not change your payout terms. Funded accounts keep the same program at every size — payouts are based on your funded simulated account performance.</p>
+        <div class="payout-grid">
+          <div class="payout-cell"><div class="pv"><em>80%</em> / 20%</div><div class="pl">Reward share — 80% to you, the trader</div></div>
+          <div class="payout-cell"><div class="pv">Day <em>14</em></div><div class="pl">First payout available on the funded account</div></div>
+          <div class="payout-cell"><div class="pv"><em>$50</em></div><div class="pl">Minimum payout you can request</div></div>
+          <div class="payout-cell"><div class="pv">Simulated</div><div class="pl">Funded account is simulated; reward payouts are real money paid on that simulated performance</div></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -963,7 +1037,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:34px 0 10px}
     <div class="foot-grid">
       <a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17l5-6 4 3 6-8" stroke="#04150D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6h4v4" stroke="#04150D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Momentum<em>Sim</em></span></a>
       <div class="foot-links">
-        <a href="#challenge">Challenge</a><a href="#funded">Path to Funded</a><a href="#visualizer">Rule Visualizer</a><a href="#movers">Pre-Market Movers</a><a href="#rules">Clear Rules</a><a href="#calculator">Risk Calculator</a><a href="#faq">FAQ</a>
+        <a href="#challenge">Challenge</a><a href="#funded">Path to Funded</a><a href="#growth">Growth Track</a><a href="#visualizer">Rule Visualizer</a><a href="#movers">Pre-Market Movers</a><a href="#rules">Clear Rules</a><a href="#calculator">Risk Calculator</a><a href="#faq">FAQ</a>
       </div>
     </div>
     <div class="disclaimer">
