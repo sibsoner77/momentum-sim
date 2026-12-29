@@ -1135,6 +1135,10 @@ var PLANS={
  50000:{lev:"20:1",eval:299,monthly:119},
  100000:{lev:"25:1",eval:549,monthly:199}
 };
+var BUY_LINKS={
+ eval:{10000:"https://buy.stripe.com/7sY9AScLqcPze5ddjpcjS00",25000:"https://buy.stripe.com/bJe00i9zeaHr0ena7dcjS01",50000:"https://buy.stripe.com/14A6oG7r63eZd19939cjS02",100000:"https://buy.stripe.com/28E9AS7r64j37GPdjpcjS03"},
+ monthly:{10000:"https://buy.stripe.com/5kQeVc9zeaHr1ircflcjS04",25000:"https://buy.stripe.com/6oUfZgcLq16R7GP6V1cjS05",50000:"https://buy.stripe.com/4gM28q5iY8zjbX54MTcjS06",100000:"https://buy.stripe.com/3cI6oG12IaHr7GP5QXcjS07"}
+};
 var state={size:25000,plan:"eval"};
 function rulesFor(size){return{target:size*0.10,dd:size*0.08,daily:size*0.04,floor:size-size*0.08}}
 function priceFor(){var p=PLANS[state.size];return state.plan==="eval"?p.eval:p.monthly}
@@ -1189,7 +1193,8 @@ $("planSeg").addEventListener("click",function(e){
   b.classList.add("active");state.plan=b.dataset.plan;updateConfig();
 });
 $("startBtn").addEventListener("click",function(){
-  showToast("Demo checkout — the "+fmt(state.size)+" "+(state.plan==="eval"?"Evaluation":"Practice Pass")+" at "+fmt(priceFor())+(state.plan==="monthly"?"/mo":"")+" would start here.");
+  var url=BUY_LINKS[state.plan]&&BUY_LINKS[state.plan][state.size];
+  if(url){window.location.href=url;}
 });
 
 /* ---------- Equity chart ---------- */
