@@ -2078,6 +2078,9 @@ function detectSize(q){
 }
 function answer(raw){
   var q=" "+raw.toLowerCase().replace(/[^a-z0-9%$ ]+/g," ")+" ";
+  /* topic chips/questions always escape an active co-pilot flow or picker,
+     so e.g. "Session hours" never gets swallowed as a P&L answer */
+  if((flow||picker)&&/session|hours|pricing|price|cost|drawdown|consistency|momentum mode|resets|reset|rules|faq|pick a plan|pick my plan|help me pick|check my trade|find a setup|ideas for today|cancel|never mind|stop|exit|menu|what time|schedule/.test(q)){flow=null;picker=null}
   /* co-pilot flows take priority while active */
   if(flow&&flow.type==="setup"){
     var rm=q.match(/risk\s*(\d+(?:\.\d+)?)\s*%?/);
