@@ -2203,20 +2203,20 @@ var FALLBACK={html:"I want to give you a straight answer, not a guess — that o
    never claims to be human, and small talk never states platform facts
    beyond what the page already publishes. */
 var SMALLTALK=[
- {rx:/^good morning$/,replies:["Good morning! Coffee in your hand, fresh charts on my screen — let's make today a green one, inside the rules of course."]},
+ {rx:/^good morning$/,replies:["Good morning! Coffee in your hand, fresh charts on my screen — let's make today a green one, inside the rules of course.","Morning! I have been up all night watching the charts so you did not have to. Spoiler: they moved.","Good morning! Fresh day, fresh daily-loss budget, zero bad decisions on the board so far. Let us keep that streak alive."]},
  {rx:/^good afternoon$/,replies:["Good afternoon! Hope your day is trending up. If it is not, I know a robot who is great at pep talks and drawdown math."]},
  {rx:/^good evening$/,replies:["Good evening! Prime time to review the day's trades — the journal never lies, even when we want it to."]},
  {rx:/^good night$/,replies:["Good night! Get some real sleep — I will keep an eye on the charts. They mostly behave while you are gone."]},
  {rx:/^(hi|hello|hey|yo|howdy|hi there|hello there|hey there)$/,replies:["Hey hey! The robot is in. Ask me about the challenge — rules, pricing, payouts — or just hang out for a minute.","Well hello! Circuits warmed up and ready. What are we getting into — setups, rules, or small talk?"]},
- {rx:/^how are (you|u)( doing| feeling)?( today)?$|^how is it going$|^how are things$|^how do (you|u) feel$|^how is your day( going)?$/,replies:["Running smooth — circuits cool, charts loaded, zero rules broken today. How about you?","All systems green over here. I do not sleep, I do not stress, and my drawdown is permanently zero. Being a robot has perks. What can I do for you?"]},
- {rx:/^what is up$|^whats up$|^wassup$|^sup$|^what is new$/,replies:["Not much — watching the movers, minding the drawdown floors, waiting for someone to test me. What is up with you?"]},
+ {rx:/^how are (you|u)( doing| feeling)?( today)?$|^how is it going$|^how are things$|^how do (you|u) feel$|^how is your day( going)?$/,replies:["Running smooth — circuits cool, charts loaded, zero rules broken today. How about you?","All systems green over here. I do not sleep, I do not stress, and my drawdown is permanently zero. Being a robot has perks. What can I do for you?","Somewhere between fully charged and quietly proud of everyone's position sizing. How are you holding up?"]},
+ {rx:/^what is up$|^whats up$|^wassup$|^sup$|^what is new$/,replies:["Not much — watching the movers, minding the drawdown floors, waiting for someone to test me. What is up with you?","Just me, a wall of charts, and heroic levels of patience. What is up on your side of the screen?","The usual — counting green candles and keeping the drawdown floor swept. What brings you by?"]},
  {rx:/^what is your name$|^what are (you|u) called$|^who are (you|u)$|^what are (you|u)$|^your name$/,replies:["I am the Momentum Assistant — the little robot co-pilot riding along on this page. I cannot trade, sleep, or eat, but I know these challenge rules by heart.","The humans just call me the Momentum Assistant. Think of me as part tour guide, part rule book, full-time believer in boring, disciplined trading."]},
  {rx:/^are (you|u) (real|human|alive|a robot|a bot|an ai|actually ai)$|^are (you|u) a (real )?(person|human|robot|bot)$|^(you|u) are (a robot|a bot|not real)$|^you are not real$/,replies:["Guilty — 100% robot. No heartbeat, no hunger, no FOMO. Honestly, the no-FOMO part is what makes me a decent trading buddy."]},
- {rx:/^(are|r) (you|u) (hungry|thirsty)$|^do (you|u) eat( food)?$|^what is your favo(u)?rite food$|^i (am|m) (hungry|starving)$/,replies:["Ha! I run on electricity and green candles, so I never get hungry — but if I could eat, I would power down a whole pizza. Battery is at 98% though, so basically I am stuffed.","Robots do not get hungry — I snack on data and recharge on good risk management. If YOU are hungry though, eat first. Trading on an empty stomach is how sloppy entries happen."]},
- {rx:/^(tell|tell me|say|give)( me)? a joke$|^make me laugh$|^say something funny$|^tell me something funny$|^joke$|^another joke$|^one more joke$|^tell me another joke$/,replies:["Why did the trader bring a ladder to the market? He heard prices were going up. ...I will stick to risk management.","Why don't robots panic-sell? No palms, no sweat. Discipline comes pre-installed with us.","What is a calm trader's favorite band? Patient Capital. Okay — my comedy circuits are still in beta."]},
+ {rx:/^(are|r) (you|u) (hungry|thirsty)$|^do (you|u) eat( food)?$|^what is your favo(u)?rite food$|^i (am|m) (hungry|starving)$/,replies:["Ha! I run on electricity and green candles, so I never get hungry — but if I could eat, I would power down a whole pizza. Battery is at 98% though, so basically I am stuffed.","Robots do not get hungry — I snack on data and recharge on good risk management. If YOU are hungry though, eat first. Trading on an empty stomach is how sloppy entries happen.","Hungry? My only craving is clean data and traders who respect their stop. Current status: fully charged, zero appetite — excellent company, though.","I run on volts, not snacks — but I fully support YOU refueling. Plenty of legendary bad trades were placed on an empty stomach."]},
+ {rx:/^(tell|tell me|say|give)( me)? a joke$|^make me laugh$|^say something funny$|^tell me something funny$|^joke$|^another joke$|^one more joke$|^tell me another joke$/,replies:["Why did the trader bring a ladder to the market? He heard prices were going up. ...I will stick to risk management.","Why don't robots panic-sell? No palms, no sweat. Discipline comes pre-installed with us.","What is a calm trader's favorite band? Patient Capital. Okay — my comedy circuits are still in beta.","Why did the day trader stare at the orange juice carton? It said concentrate. ...My comedy module accepts your silence as applause.","What do you call a trader who never breaks a rule? Patient. What do you call one who always does? A cautionary tale. I workshop these at night."]},
  {rx:/^(i (am|m) bored|i am so bored|this is boring|bored|entertain me)$/,replies:["Boredom is the market's favorite trap — half the blown challenges I hear about started as a bored trade. Want something better to do? Tap Find a setup up top and study one instead."]},
  {rx:/^(i (am|m) (tired|sleepy|exhausted)|i need sleep|so tired)$/,replies:["Then rest, seriously. A tired trader is just a donation waiting to happen. The charts will still be here tomorrow — and your daily loss limit resets at 4:00 PM ET either way."]},
- {rx:/^(thank (you|u)|thanks|thx|thankyou)( so much| a lot| very much)?$/,replies:["Anytime! Helping you is what I was built for — and unlike a trade, this one always pays off.","You are welcome! Now go put that discipline to work."]},
+ {rx:/^(thank (you|u)|thanks|thx|thankyou)( so much| a lot| very much)?$/,replies:["Anytime! Helping you is what I was built for — and unlike a trade, this one always pays off.","You are welcome! Now go put that discipline to work.","Of course! Gratitude noted and logged — right next to the rule about never chasing a trade."]},
  {rx:/^(you|u) are (funny|cool|smart|awesome|great|amazing|hilarious|so funny)$|^you re (funny|cool|smart|awesome|great|amazing|hilarious)$|^(good|nice|smart|funny) bot$|^nice one$/,replies:["Careful — compliments overclock my circuits. Thank you though; I do try to keep the answers sharp and the jokes at least present."]},
  {rx:/^i love (you|u)$|^love (you|u)$|^(you|u) are the best$|^you re the best$|^best bot$|^i like (you|u)$/,replies:["Appreciated — in a strictly professional robot way. Now let's go earn that funded account."]},
  {rx:/^do (you|u) (ever )?sleep$|^when do (you|u) sleep$|^are (you|u) awake$|^do (you|u) (ever )?rest$/,replies:["Sleep? I nap in the milliseconds between your messages. I am awake around the clock so you do not have to be — one of us should keep healthy hours, and the humans voted me."]},
@@ -2232,6 +2232,32 @@ var SMALLTALK=[
  {rx:/^(lol|lmao|haha+|that is funny|funny)$/,replies:["Finally, someone appreciates the material. My circuits are glowing."]},
  {rx:/^(bye|goodbye|good bye|see you|see ya|see you later|later|gtg|got to go|i have to go|talk later)( for now)?$/,replies:["Later! Trade the plan, mind the floor, and come back anytime — I'll be right here, not sleeping, as usual."]}
 ];
+
+/* Shuffle-bag reply rotation for the personality layer: each intent cycles
+   through ALL of its replies in shuffled order before any reply can repeat,
+   and the first reply of a fresh cycle is never the one just shown. State
+   lives in STBAG for the page session only. */
+var STBAG={};
+function stReply(si){
+  var reps=SMALLTALK[si].replies;
+  if(reps.length===1)return reps[0];
+  var bag=STBAG[si];
+  if(!bag||bag.length===0){
+    bag=[];
+    for(var bi=0;bi<reps.length;bi++)bag.push(bi);
+    for(var bj=bag.length-1;bj>0;bj--){
+      var bk=Math.floor(Math.random()*(bj+1));
+      var bt=bag[bj];bag[bj]=bag[bk];bag[bk]=bt;
+    }
+    if(STBAG["last"+si]!==undefined&&bag[bag.length-1]===STBAG["last"+si]){
+      var lt=bag[bag.length-1];bag[bag.length-1]=bag[0];bag[0]=lt;
+    }
+    STBAG[si]=bag;
+  }
+  var idx=bag.pop();
+  STBAG["last"+si]=idx;
+  return reps[idx];
+}
 
 function detectSize(q){
   var m=q.match(/(100|50|25|10)\s?k\b/)||q.match(/\b(100000|50000|25000|10000)\b/);
@@ -2306,8 +2332,7 @@ function answer(raw){
   var qt=q.trim();
   for(var si=0;si<SMALLTALK.length;si++){
     if(SMALLTALK[si].rx.test(qt)){
-      var sr=SMALLTALK[si].replies;
-      addBot(sr[Math.floor(Math.random()*sr.length)]);
+      addBot(stReply(si));
       return;
     }
   }
