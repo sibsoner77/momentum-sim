@@ -510,6 +510,12 @@ table.msx-table td b{color:var(--text)}
 .msx-nums{display:flex;gap:30px;flex-wrap:wrap;margin-top:16px}
 .msx-nums div b{display:block;font-size:30px;color:var(--text)}
 .msx-nums div span{color:var(--muted,#9AA6B8);font-size:14px}
+.msx-search{margin:12px 0 10px}
+.msx-search input{min-height:56px;font-size:16px;padding:14px 16px}
+.msx-search .btn{min-height:56px;padding:14px 22px;font-size:16px}
+.msx-searchcard{margin-bottom:18px}
+.chat-panel{height:min(580px,calc(100vh - 130px));height:min(580px,calc(100dvh - 130px))}
+@media(max-width:640px){.chat-input input{font-size:16px;padding:12px}.chat-send{width:46px}}
 </style>
 </head>
 <body>
@@ -853,7 +859,19 @@ table.msx-table td b{color:var(--text)}
       <h2>Top gainers &amp; stock charts — real market data</h2>
       <p>The momentum scan, run on the real market: today's top percentage gainers on the board below, and a real exchange chart for any ticker you search — framed on the last week by default. This board and chart are live data from TradingView; the challenge tools elsewhere on this page are the simulation.</p>
     </div>
-    <div class="tv-stack">
+    <div class="card card-pad reveal in msx-searchcard">
+        <div class="lb-head">
+          <h3 style="margin:0">Search any stock — see its real chart</h3>
+          <span class="lb-tag" style="color:var(--emerald);border-color:rgba(0,229,155,.45);background:var(--emerald-dim)">REAL DATA · TRADINGVIEW</span>
+        </div>
+        <form class="stock-search msx-search" id="stockSearchTop" role="search">
+          <input id="stockSearchTopInput" type="text" placeholder="Type a ticker — e.g. NVDA, AAPL, SENS" aria-label="Search a ticker symbol" autocomplete="off" spellcheck="false" maxlength="16"/>
+          <button class="btn" type="submit">View chart</button>
+        </form>
+        <p class="sub" style="margin:0">Type a ticker and its real TradingView chart loads in the chart card below — alongside today's top gainers board. All live market data; the challenge accounts elsewhere on this page are the simulation.</p>
+      </div>
+
+      <div class="tv-stack">
       <div class="card card-pad reveal">
         <div class="lb-head">
           <h3 style="margin:0">Top gainers — today's top earners</h3>
@@ -2090,58 +2108,88 @@ function ansSizePrice(size){
     actions:[{label:"Load it in the configurator",act:"apply",size:size,plan:"eval"}]};
 }
 var KB=[
- {keys:["payout","get paid","paid out","withdraw","profit split","split","will i make money","guarantee","guaranteed"],
+ {keys:["payout","get paid","paid out","withdraw","profit split","split","will i make money","guarantee","guaranteed","payouts","cash out","get my money","when do i get paid","how do payouts work","reward","rewards","80%","80 percent","profit share","withdrawal","withdraw money","make money","earnings"],
   reply:function(){return{html:"Yes — Momentum Sim has a payout program, and here is exactly how it works. Pass the evaluation — hit the <b>10% profit target</b> without breaching the drawdown floor or the daily loss limit — and you advance to a <b>funded simulated account at the same size</b> you qualified on. Profits on the funded account earn a real-money reward: you keep an <b>80% reward share</b>. The <b>first payout is available on day 14</b> of the funded account, and the <b>minimum payout is $50</b>. Funded accounts also scale: every time you bank +10% profit inside the rules, the account size steps up <b>25%</b>, up to a <b>$100,000</b> ceiling. All trading remains 100% simulated — the payouts are real money paid on that simulated performance. Nothing is guaranteed: a reward is earned only on funded profits you actually make inside the rules."}}},
- {keys:["real money","real trading","real account","is this real","legit","scam","brokerage","real shares"],
+ {keys:["real money","real trading","real account","is this real","legit","scam","brokerage","real shares","is it real","fake","paper trading","paper account","simulation","simulated","demo account","practice account","trustworthy","real or fake","is momentum sim","a scam","is it a scam"],
   reply:function(){return{html:"No real money is involved. Every account, balance, price feed and trade on this platform is simulated, for education and evaluation practice only — no orders are routed to a brokerage and no real shares change hands. What transfers to real trading is the discipline: position sizing, bracket exits, and trading inside fixed risk limits. The full statement is in the footer disclaimer."}}},
- {keys:["price","pricing","cost","how much","fee","fees","charge","expensive","cheap"],
+ {keys:["price","pricing","cost","how much","fee","fees","charge","expensive","cheap","prices","how much is","how much are","payment","plans","plan cost","discount","coupon","promo","cheapest","do i pay","pay for","how to pay","pay"],
   reply:function(){return ansPricing()}},
- {keys:["profit target","target","how much do i need to make","to pass","10%","10 percent"],
+ {keys:["profit target","target","how much do i need to make","to pass","10%","10 percent","pass target","goal","need to make","need to earn","profit goal","qualify","passing","reach the target"],
   reply:function(){return{html:"The profit target is <b>10% of the account</b> on every size:<br>"+SIZES.map(function(s){return "• "+sizeName(s)+" → "+fmt(s*0.10)}).join("<br>")+"<br><br>Reach the target without breaching the drawdown floor or the daily loss limit and the evaluation is passed — your dashboard status updates instantly, with no review queue.",
     actions:[{label:"See it in the configurator",act:"goto",target:"#challenge"}]}}},
- {keys:["drawdown","floor","trailing","trail","max loss","maximum drawdown","8%","8 percent"],
+ {keys:["drawdown","floor","trailing","trail","max loss","maximum drawdown","8%","8 percent","how much can i lose","draw down","drawdown rules","max drawdown","account floor","safety floor","lose before"],
   reply:function(){return{html:"The max drawdown is <b>static and balance-based</b>: 8% of your starting balance, set on day one, and it never trails upward.<br>"+SIZES.map(function(s){return "• "+sizeName(s)+" → floor at "+fmt(s-s*0.08)+" ("+fmt(s*0.08)+" of room)"}).join("<br>")+"<br><br>It's measured once, at the end of the trading day, against your <b>closing balance</b> — an intraday dip that recovers by the close does not fail you.",
     actions:[{label:"Try the drawdown visualizer",act:"goto",target:"#visualizer"}]}}},
- {keys:["daily loss","daily limit","per day","lose in a day","4%","4 percent"],
+ {keys:["daily loss","daily limit","per day","lose in a day","4%","4 percent","daily drawdown","day limit","daily max","lose per day","lose in one day","in one day","cutoff","cut off"],
   reply:function(){return{html:"The daily loss limit is <b>4% of the starting balance</b>:<br>"+SIZES.map(function(s){return "• "+sizeName(s)+" → "+fmt(s*0.04)+" per day"}).join("<br>")+"<br><br>Lose that much in a single day and that day — and the attempt — ends. The limit resets at <b>4:00 PM ET</b> each day.",
     actions:[{label:"See the daily buffer live",act:"goto",target:"#visualizer"}]}}},
- {keys:["consistency","best day","40%","40 percent","single day"],
+ {keys:["consistency","best day","40%","40 percent","single day","best day rule","one day","biggest day","40 percent rule","evenly"],
   reply:function(){return{html:"The consistency rule: your <b>single best day can't be more than 40% of your total profit</b> when you reach the target. It's not a ban on big days — it nudges you to build the target from repeatable trades instead of one lottery ticket.<br><br>Unlike firms that reveal this after you've passed, your percentage is tracked live on the dashboard from your first trade. In the demo week in the tracker on this page, the best day is 32% of total profit — inside the cap, so it reads as consistent.",
     actions:[{label:"See the consistency tracker",act:"goto",target:"#visualizer"}]}}},
- {keys:["momentum","pre-market","premarket","pre market","bracket","take-profit","take profit","stop-loss","stop loss","movers","gainers"],
+ {keys:["momentum","pre-market","premarket","pre market","bracket","take-profit","take profit","stop-loss","stop loss","movers","gainers","momentum mode","momentum trader mode","daily target","daily risk","3%","1 5%","mode","fast format"],
   reply:function(){return{html:"<b>Momentum Trader Mode</b> covers the pre-market window, <b>4:00 AM – 9:30 AM ET</b>. The playbook is fixed in advance: scan the top pre-market gainers, size the position, and exit on a bracket — <b>+3% take-profit / −1.5% stop-loss</b>, a clean 2:1 reward-to-risk on every trade.<br><br>Toggle the mode on in the Rule Visualizer to preview brackets for any entry price, and tap any row in the Pre-Market Movers table to load that ticker into the bracket preview and the risk calculator. The movers table runs on a demo feed inside the simulation.",
     actions:[{label:"Open Momentum Trader Mode",act:"goto",target:"#visualizer"},{label:"See the movers table",act:"goto",target:"#movers"}]}}},
- {keys:["hours","session","when can i trade","what time","market open","open","close","schedule"],
+ {keys:["hours","session","when can i trade","what time","market open","open","close","schedule","trading hours","market hours","when does the market open","weekend","weekends","after hours","eastern","time zone","timezone"],
   reply:function(){return{html:"Simulated session hours follow the US market, in Eastern Time:<br>• <b>Pre-market:</b> 4:00 AM – 9:30 AM ET (this is the Momentum Trader Mode window)<br>• <b>Regular session:</b> 9:30 AM – 4:00 PM ET<br><br>The daily loss limit resets at 4:00 PM ET each day."}}},
- {keys:["reset","breach","fail","failed","what happens if i","blow","blown","restart","try again"],
+ {keys:["reset","breach","fail","failed","what happens if i","blow","blown","restart","try again","reset cost","reset price","after i fail","start over","second chance","retry","blew my","failed my","another try"],
   reply:function(){return{html:"A breach ends the current attempt immediately, and your dashboard shows exactly which line was crossed and by how much — no partial-credit states, no manual review queue.<br><br>• <b>One-Time Evaluation:</b> a discounted reset restarts the same account size with fresh limits. (The exact reset price isn't listed on this page — it appears at checkout.)<br>• <b>Monthly Practice Pass:</b> resets are included while your pass is active."}}},
- {keys:["leverage","margin"],
+ {keys:["leverage","margin","what is leverage","leverage mean","10 1","15 1","20 1","25 1"],
   reply:function(){return{html:"Leverage (intraday margin) by account size:<br>"+SIZES.map(function(s){return "• "+sizeName(s)+" → "+PLANS[s].lev}).join("<br>")}}},
- {keys:["difference","different","vs","versus","compare","evaluation or","which is better"],
+ {keys:["difference","different","vs","versus","compare","evaluation or","which is better","difference between","eval vs monthly","monthly or evaluation","one time or monthly","which plan type","compare plans"],
   reply:function(){return{html:"Both plans use <b>identical rule math</b> — same targets, drawdown floors, daily limits and consistency cap. Only the billing and stakes change:<br><br>• <b>One-Time Evaluation:</b> a single pass/fail attempt. One payment, one account, and a verdict the moment you hit the target or breach a limit.<br>• <b>Monthly Practice Pass:</b> a subscription for reps — same dashboard and account sizes, billed monthly, with resets included while active. Built for traders who want to drill the momentum playbook while they learn.",
     actions:[{label:"Help me pick a plan",act:"start-picker"}]}}},
- {keys:["which plan","pick a plan","choose","recommend","right for me","should i get","start with"],
+ {keys:["which plan","pick a plan","choose","recommend","right for me","should i get","start with","help me choose","not sure which","my options","options do i have","beginner","first challenge","new to this"],
   reply:function(){startPicker();return null}},
- {keys:["calculator","position size","share size","how many shares","risk per trade","size a trade","risk calculator"],
+ {keys:["calculator","position size","share size","how many shares","risk per trade","size a trade","risk calculator","position sizing","how much risk","shares"],
   reply:function(){return{html:"The <b>risk calculator</b> sizes a trade before you take it: enter an entry price, stop-loss %, take-profit % and your risk per trade as a % of the account, and it returns your share size, position value, exact dollar risk and reward, plus how many winning trades stand between you and the profit target — and how many losers reach the daily limit.<br><br>Example from the page defaults: a $25K account risking 1% risks $250 to make $500 at the +3% / −1.5% bracket — 5 wins to the $2,500 target, 4 losses to the $1,000 daily limit. It also has a session trade log for journaling practice trades.",
     actions:[{label:"Open the risk calculator",act:"goto",target:"#calculator"}]}}},
- {keys:["how does","how it works","how do i start","what is momentum sim","what is this","evaluation work","get started","sign up","buy","checkout","start"],
+ {keys:["how does","how it works","how do i start","what is momentum sim","what is this","evaluation work","get started","sign up","buy","checkout","start","how do i","steps","process","join","enroll","register","sign me up","get in","begin","what do i do"],
   reply:function(){return{html:"Here's how it works: you trade a <b>simulated account</b> — paper money, real market-style price action — against a fixed set of rules: a 10% profit target, a static 8% max drawdown floor, and a 4% daily loss limit. Hit the target without breaking either limit and the evaluation is passed, with your status updating instantly.<br><br>To start, pick an account size and plan type in the configurator at the top of the page — every rule and the price update live as you choose.",
     actions:[{label:"Open the configurator",act:"goto",target:"#challenge"},{label:"Help me pick a plan",act:"start-picker"}]}}},
- {keys:["pass rate","success rate","how many pass","odds","chances"],
+ {keys:["pass rate","success rate","how many pass","odds","chances","most people pass","is it hard","hard to pass","easy to pass","difficulty","what percent pass"],
   reply:function(){return{html:"The figures cited on this page are industry-wide estimates, not Momentum Sim's own numbers: roughly <b>14%</b> of evaluation traders pass, and only about <b>7%</b> ever receive a payout. Most failures trace back to drawdown rules rather than bad entries — which is why every rule here is published upfront with calculators to check the math yourself."}}},
- {keys:["support","contact","email","human","person","phone","talk to someone","help desk"],
+ {keys:["support","contact","email","human","person","phone","talk to someone","help desk","customer service","contact you","reach you","talk to a human","real person","support email","your email","email address","help me"],
   reply:function(){return{html:"You can reach a human any time at <b>joe@samedayjunkremovalnyc.com</b> That\'s the support email, also listed in the footer and FAQ of this page. For anything beyond the published rules, start with the <b>FAQ section</b> — and for account-specific questions, email support from the address you used at checkout so we can find your challenge fast.",
     actions:[{label:"Open the FAQ",act:"goto",target:"#faq"}]}}},
- {keys:["rule","rules"],
+ {keys:["rule","rules","the rules","rule book","rulebook","terms","conditions","restrictions","fine print","policy","policies"],
   reply:function(){return{html:"Every rule that can end your challenge is published on this page:<br>• <b>Profit target:</b> 10% of account<br>• <b>Max drawdown:</b> 8%, static, balance-based, measured end-of-day<br>• <b>Daily loss limit:</b> 4%, resets 4:00 PM ET<br>• <b>Consistency:</b> best day ≤ 40% of total profit<br>• <b>Sessions:</b> pre-market 4:00–9:30 AM ET, regular 9:30 AM–4:00 PM ET<br><br>Ask me about any one of them in detail, or open the transparency matrix for the side-by-side with industry fine print.",
     actions:[{label:"See the transparency matrix",act:"goto",target:"#rules"}]}}},
- {keys:["hi","hello","hey","yo","morning","afternoon"],
+ {keys:["hi","hello","hey","yo","morning","afternoon","good morning","good afternoon","good evening","sup","what s up","howdy"],
   reply:function(){return{html:"Hey! I can answer questions about Momentum Sim's challenge rules, account sizes and pricing, the drawdown and daily loss limits, the consistency tracker, Momentum Trader Mode, resets, and session hours — or walk you through picking a plan. What would you like to know?",
-    actions:[{label:"Help me pick a plan",act:"start-picker"},{label:"See pricing",act:"goto",target:"#challenge"}]}}}
+    actions:[{label:"Help me pick a plan",act:"start-picker"},{label:"See pricing",act:"goto",target:"#challenge"}]}}},
+ {keys:["scaling","scale up","scale","scaling work","how scaling works","does scaling","grow my account","bigger account","account grows","growth track","level up","upgrade my account","max size"],
+  reply:function(){return{html:"Scaling is the Growth Track: on a <b>funded simulated account</b>, every time you bank <b>+10%</b> profit inside the rules, your account size steps up <b>25%</b> — $25K becomes $31.25K, then $39K, and so on up to the <b>$100K cap</b>. Your 80% reward share stays the same at every size.",
+    actions:[{label:"See the Growth Track",act:"goto",target:"#growth"}]}}},
+ {keys:["funded","get funded","after i pass","when i pass","i passed","passed the","pass the evaluation","qualify for funded","funded account","after passing"],
+  reply:function(){return{html:"Pass the evaluation — hit the <b>+10% target</b> with no drawdown or daily-loss breach — and you advance to a <b>funded simulated account at the same size</b>, under the same rules. Banked profits there earn your <b>80% reward share</b>: first request on <b>day 14</b>, <b>$50 minimum</b>. Nothing is guaranteed — it all depends on your simulated performance inside the rules.",
+    actions:[{label:"See the Path to Funded",act:"goto",target:"#funded"}]}}},
+ {keys:["refund","refunds","money back","get my money back","chargeback","charged twice","duplicate charge","billing mistake","return my money","refund policy"],
+  reply:function(){return{html:"Refund terms aren't published on this page yet, so I won't invent them. For anything about a charge — a purchase you didn't mean to make, a duplicate charge, a billing mistake — email <b>joe@samedayjunkremovalnyc.com</b> from the email you used at checkout and a human will sort it out with you.",
+    actions:[{label:"Open the FAQ",act:"goto",target:"#faq"}]}}},
+ {keys:["cancel","cancellation","unsubscribe","stop my subscription","cancel my","pause my","renew","renewal","auto renew","billing cycle","manage my subscription"],
+  reply:function(){return{html:"For a Monthly Practice Pass, cancellations and billing changes are handled by support — email <b>joe@samedayjunkremovalnyc.com</b> from your checkout email and we'll take care of it. The One-Time Evaluation isn't a subscription, so there's nothing running to cancel on that side.",
+    actions:[{label:"Open the FAQ",act:"goto",target:"#faq"}]}}},
+ {keys:["chart","charts","stock chart","ticker","search a stock","stock search","search for a stock","find a ticker","look up","tradingview","stock price","quote","top gainers","find a stock"],
+  reply:function(){return{html:"The market board is in the <b>Pre-Market Movers</b> section: a live TradingView board of today's top US gainers, plus a ticker search at the top of the section — type any symbol (NVDA, AAPL, SENS…) and its real chart loads right on this page. The market data is real; the challenge accounts are simulated.",
+    actions:[{label:"Open the market board",act:"goto",target:"#movers"}]}}},
+ {keys:["login","log in","sign in","my account","my dashboard","account access","where is my account","username","password","member login"],
+  reply:function(){return{html:"There's no separate member login on this page — your challenge is tied to your purchase. After checkout, keep your Stripe receipt email; it's your proof of purchase. Anything account-related — access, a plan change, a lost receipt — email <b>joe@samedayjunkremovalnyc.com</b> from your checkout email and support will get you sorted.",
+    actions:[{label:"Open the FAQ",act:"goto",target:"#faq"}]}}},
+ {keys:["what can i trade","instruments","trade stocks","trade options","trade futures","trade forex","trade crypto","can i trade","which markets"],
+  reply:function(){return{html:"Momentum Sim is built around <b>US stock momentum</b> — the boards track US gainers, the sessions are the pre-market and regular US hours, and the chart search pulls any US ticker. And it's all simulated: no real orders are placed in any market, on any instrument.",
+    actions:[{label:"Open the market board",act:"goto",target:"#movers"}]}}},
+ {keys:["time limit","how long do i have","deadline","expire","expires","expiration","minimum days","min days","minimum trading days","minimum number","number of days","trading days","how many days","days to pass","duration","time frame","timeframe"],
+  reply:function(){return{html:"The page doesn't publish an evaluation time limit or a minimum-trading-days rule, so I won't invent one. The published pass rules are the <b>+10% target</b>, the <b>8% static drawdown floor</b>, the <b>4% daily loss limit</b>, and the <b>best-day ≤ 40%</b> consistency cap. If a detail isn't on the page, support can confirm it at <b>joe@samedayjunkremovalnyc.com</b>.",
+    actions:[{label:"See the transparency matrix",act:"goto",target:"#rules"}]}}},
+ {keys:["thanks","thank you","thx","appreciate it","awesome","perfect","got it","sounds good"],
+  reply:function(){return{html:"Anytime — that's what I'm here for. Ask me about rules, pricing, payouts, scaling, or Momentum Mode whenever you're ready.",
+    actions:[{label:"See the challenges",act:"goto",target:"#challenge"}]}}},
+ {keys:["who are you","your name","are you a robot","are you ai","are you real","are you human","what are you"],
+  reply:function(){return{html:"I'm the <b>Momentum Assistant</b> — the on-page co-pilot for Momentum Sim. I answer from what's published on this page: the rules, pricing, payouts, scaling, Momentum Mode, resets, and session hours. For anything beyond the page, a human is at <b>joe@samedayjunkremovalnyc.com</b>.",
+    actions:[{label:"Open the FAQ",act:"goto",target:"#faq"}]}}}
 ];
-var FALLBACK={html:"That's not something covered in the content on this page, so I don't want to guess at it. I can help with challenge rules, pricing for both plan types, the profit target, drawdown and daily loss limits, the consistency tracker, Momentum Trader Mode, resets, and session hours — or check the FAQ for more.",
-  actions:[{label:"Open the FAQ",act:"goto",target:"#faq"},{label:"Help me pick a plan",act:"start-picker"}]};
+var FALLBACK={html:"I want to give you a straight answer, not a guess — that one's outside what this page publishes, so I won't invent it. Here's what I can answer cold: <b>pricing &amp; plans</b>, the <b>profit target</b>, <b>drawdown &amp; daily-loss rules</b>, <b>payouts &amp; the 80% split</b>, <b>scaling</b>, <b>Momentum Mode</b>, <b>resets</b>, and <b>session hours</b>. Tap a topic below, try me with different words — or email a human at <b>joe@samedayjunkremovalnyc.com</b>.",
+  actions:[{label:"See pricing & plans",act:"goto",target:"#challenge"},{label:"How payouts work",act:"goto",target:"#funded"},{label:"Open the FAQ",act:"goto",target:"#faq"},{label:"Help me pick a plan",act:"start-picker"}]};
 
 function detectSize(q){
   var m=q.match(/(100|50|25|10)\s?k\b/)||q.match(/\b(100000|50000|25000|10000)\b/);
@@ -2150,7 +2198,7 @@ function detectSize(q){
   return v<1000?v*1000:v;
 }
 function answer(raw){
-  var q=" "+raw.toLowerCase().replace(/[^a-z0-9%$ ]+/g," ")+" ";
+  var q=" "+raw.toLowerCase().replace(/[’‘]/g,"'").replace(/what's/g,"what is").replace(/how's/g,"how is").replace(/can't/g,"cannot").replace(/won't/g,"will not").replace(/don't/g,"do not").replace(/doesn't/g,"does not").replace(/isn't/g,"is not").replace(/it's/g,"it is").replace(/[^a-z0-9%$ ]+/g," ")+" ";
   /* topic chips/questions always escape an active co-pilot flow or picker,
      so e.g. "Session hours" never gets swallowed as a P&L answer */
   if((flow||picker)&&/session|hours|pricing|price|cost|drawdown|consistency|momentum mode|resets|reset|rules|faq|pick a plan|pick my plan|help me pick|check my trade|find a setup|ideas for today|cancel|never mind|stop|exit|menu|what time|schedule/.test(q)){flow=null;picker=null}
@@ -2435,6 +2483,27 @@ function msTrack(event, data){
   if(startBtn){
     startBtn.addEventListener('click', function(){ msTrack('checkout_started', cfgState()); });
   }
+})();
+</script>
+
+<script>
+/* Top-of-market stock search: same sanitize + loadTvChart flow as the
+   chart card's own search, plus a scroll to the chart it loads. */
+(function(){
+  var f=document.getElementById("stockSearchTop");
+  if(!f)return;
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var inp=document.getElementById("stockSearchTopInput");
+    var q=inp.value.trim().toUpperCase().replace(/[^A-Z0-9:.\-]/g,"");
+    if(!q)return;
+    var orig=document.getElementById("stockSearchInput");
+    if(orig)orig.value=q;
+    if(typeof loadTvChart==="function")loadTvChart(q);
+    if(typeof showToast==="function")showToast("Loading the real chart for "+q+" \u2014 last 5 trading days.");
+    var box=document.getElementById("tvChartBox");
+    if(box)setTimeout(function(){box.scrollIntoView({behavior:"smooth",block:"center"})},60);
+  });
 })();
 </script>
 </body>
