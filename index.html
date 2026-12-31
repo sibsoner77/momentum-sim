@@ -494,8 +494,26 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:34px 0 10px}
 .msg.bot .verdict.warn{background:rgba(255,184,77,.12);color:var(--amber);border:1px solid rgba(255,184,77,.45)}
 .msg.bot .verdict.over{background:var(--coral-dim);color:var(--coral);border:1px solid rgba(255,77,106,.45)}
 </style>
+
+<style>
+/* Sales-push additions (Dec 31, 2026) */
+.msx-strip{background:#04150D;color:#00E59B;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.02em;padding:9px 14px;border-bottom:1px solid #0c2b1c}
+.foot-contact{margin:22px 0 6px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;color:var(--muted,#9AA6B8);font-size:14px;line-height:1.6}
+.foot-contact p+p{margin-top:6px}
+.foot-contact a{color:#00E59B}
+.msx-tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table.msx-table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+table.msx-table th,table.msx-table td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line)}
+table.msx-table th{color:var(--muted,#9AA6B8);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+table.msx-table tr:last-child td{border-bottom:0}
+table.msx-table td b{color:var(--text)}
+.msx-nums{display:flex;gap:30px;flex-wrap:wrap;margin-top:16px}
+.msx-nums div b{display:block;font-size:30px;color:var(--text)}
+.msx-nums div span{color:var(--muted,#9AA6B8);font-size:14px}
+</style>
 </head>
 <body>
+<div class="msx-strip">100% SIMULATED TRADING — NO REAL MONEY IS TRADED. MOMENTUM SIM IS A TRADING-SKILLS EVALUATION, NOT AN INVESTMENT.</div>
 
 <!-- Ticker tape -->
 <div class="tape" aria-hidden="true">
@@ -512,6 +530,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:34px 0 10px}
     </a>
     <nav class="main" aria-label="Main">
       <a href="#challenge">Challenge</a>
+      <a href="#pricing">Pricing</a>
       <a href="#funded">Path to Funded</a>
       <a href="#growth">Growth Track</a>
       <a href="#visualizer">Rule Visualizer</a>
@@ -586,8 +605,30 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:34px 0 10px}
         <div class="price-note" id="priceNote">Pass once and the evaluation is complete. Reset available if a day goes wrong.</div>
       </div>
       <button class="btn" style="width:100%;margin-top:18px" id="startBtn" type="button">Start the <span class="num" id="startBtnSize">$25K</span> Challenge — <span class="num" id="startBtnPrice">$179</span></button>
-      <p style="font-size:12px;color:var(--muted2);text-align:center;margin:10px 0 0">Instant access after checkout · Rule dashboard included with every plan</p>
+      <p style="font-size:12px;color:var(--muted2);text-align:center;margin:10px 0 0">Instant access after checkout · Rule dashboard included with every plan · Adults 18+ only</p>
     </div>
+  </div>
+</section>
+
+<!-- ============ PRICING TABLE ============ -->
+<section class="block" id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal in">
+      <h2>Challenge pricing &amp; rules, in one table</h2>
+      <p>Every plan, every fee, every limit — readable without touching the configurator. The same numbers the configurator above previews live.</p>
+    </div>
+    <div class="msx-tablewrap reveal in">
+      <table class="msx-table">
+        <thead><tr><th>Simulated account</th><th>Evaluation (one-time)</th><th>Monthly Practice</th><th>Profit target (10%)</th><th>Max drawdown (8%, static)</th><th>Daily loss limit (4%)</th><th>Leverage</th></tr></thead>
+        <tbody>
+          <tr><td><b>$10K</b></td><td>$99</td><td>$39/mo</td><td>$1,000</td><td>$800</td><td>$400</td><td>10:1</td></tr>
+          <tr><td><b>$25K</b></td><td>$179</td><td>$69/mo</td><td>$2,500</td><td>$2,000</td><td>$1,000</td><td>15:1</td></tr>
+          <tr><td><b>$50K</b></td><td>$299</td><td>$119/mo</td><td>$5,000</td><td>$4,000</td><td>$2,000</td><td>20:1</td></tr>
+          <tr><td><b>$100K</b></td><td>$549</td><td>$199/mo</td><td>$10,000</td><td>$8,000</td><td>$4,000</td><td>25:1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted,#9AA6B8);font-size:14px;margin-top:14px">The Evaluation fee and the Monthly Practice fee are the only plan fees. All accounts are simulated; the fee buys evaluation access, not an investment. Pick a size in the <a href="#challenge" style="color:#00E59B">configurator</a> to start secure Stripe checkout. Adults 18+ only.</p>
   </div>
 </section>
 
@@ -984,6 +1025,24 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:34px 0 10px}
   </div>
 </section>
 
+<!-- ============ MOMENTUM MODE ============ -->
+<section class="block" id="momentum-mode">
+  <div class="wrap">
+    <div class="sec-head reveal in">
+      <h2>Momentum Mode — the faster format</h2>
+      <p>For traders who work best against a daily line: Momentum Mode runs your challenge against a daily target pace and a hard daily risk threshold. Break the daily risk line and the challenge ends that day — no exceptions, no netting it back.</p>
+    </div>
+    <div class="card card-pad reveal in">
+      <div class="msx-nums">
+        <div><b>+3%</b><span>Daily target pace</span></div>
+        <div><b>−1.5%</b><span>Daily risk threshold</span></div>
+        <div><b>Same dashboard</b><span>Buffers and drawdown floor tracked live</span></div>
+      </div>
+      <p style="color:var(--muted,#9AA6B8);margin-top:16px">Momentum Mode runs on the same simulated accounts, the same published drawdown rules, and the same 80% reward program as the standard challenge — just paced day by day. See how it fits into the full campaign: <a href="/prove-your-edge/" style="color:#00E59B">Prove Your Edge</a>.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ============ FAQ ============ -->
 <section class="block" id="faq">
   <div class="wrap">
@@ -1020,6 +1079,10 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:34px 0 10px}
         <summary>Is any of this real-money trading?<span class="chev">▾</span></summary>
         <div class="a"><p>No. Every account, balance, price feed, and trade on this platform is simulated and exists for education and evaluation practice only. Nothing here connects to a brokerage, executes real orders, or holds real funds — the full statement is in the footer of this page.</p><p>Treat strong simulated results as evidence of discipline and process, not as a promise of real-market returns.</p></div>
       </details>
+      <details>
+        <summary>How do I contact support?<span class="chev">▾</span></summary>
+        <div class="a"><p>Email us any time at <a href="mailto:joe@samedayjunkremovalnyc.com" style="color:#00E59B">joe@samedayjunkremovalnyc.com</a>. For account-specific questions, write from the email address you used at checkout so we can find your challenge quickly.</p></div>
+      </details>
     </div>
 
     <div class="cta-band reveal">
@@ -1039,6 +1102,11 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:34px 0 10px}
       <div class="foot-links">
         <a href="#challenge">Challenge</a><a href="#funded">Path to Funded</a><a href="#growth">Growth Track</a><a href="#visualizer">Rule Visualizer</a><a href="#movers">Pre-Market Movers</a><a href="#rules">Clear Rules</a><a href="#calculator">Risk Calculator</a><a href="#faq">FAQ</a>
       </div>
+    </div>
+    <div class="foot-contact">
+      <p><strong>Support:</strong> <a href="mailto:joe@samedayjunkremovalnyc.com">joe@samedayjunkremovalnyc.com</a> — email us any time with questions about challenges, rules, or your account.</p>
+      <p>Momentum Sim · 42 Bergen Street, Brentwood, NY 11717</p>
+      <p>Campaign pages: <a href="/prove-your-edge/">Prove Your Edge</a> · <a href="/take-the-challenge/">Take the Challenge</a> · <a href="/track-your-progress/">Track Your Progress</a></p>
     </div>
     <div class="disclaimer">
       <p><strong>Disclaimer:</strong> Momentum Sim is an educational platform. All accounts, balances, prices, market feeds, and trades presented on this site and within its challenges, dashboards, calculators, and demo tables are 100% simulated for educational and evaluation purposes only. No real money is deposited, held, invested, or traded; no orders are routed to any brokerage or exchange, and there is no real-money brokerage execution of any kind. Simulated results are hypothetical, are generated for practice, and do not represent actual trading or guarantee future performance. Nothing on this site is financial, investment, or trading advice, and nothing here is an offer to buy or sell any security. Trading real markets involves substantial risk of loss; practice environments exist so you can learn those risks without capital at stake. Industry statistics referenced on this page (including approximate pass and payout rates) are general educational estimates drawn from commonly reported figures across the evaluation industry, are not specific to Momentum Sim, and should not be relied on as a promise of any individual outcome.</p>
@@ -2063,7 +2131,7 @@ var KB=[
  {keys:["pass rate","success rate","how many pass","odds","chances"],
   reply:function(){return{html:"The figures cited on this page are industry-wide estimates, not Momentum Sim's own numbers: roughly <b>14%</b> of evaluation traders pass, and only about <b>7%</b> ever receive a payout. Most failures trace back to drawdown rules rather than bad entries — which is why every rule here is published upfront with calculators to check the math yourself."}}},
  {keys:["support","contact","email","human","person","phone","talk to someone","help desk"],
-  reply:function(){return{html:"I can only answer from what's published on this page, and there's no support email or phone number listed in its content. For anything beyond the published rules, the <b>FAQ section</b> is the best next stop — and for account-specific questions, please contact support through the channel provided at checkout.",
+  reply:function(){return{html:"You can reach a human any time at <b>joe@samedayjunkremovalnyc.com</b> That\'s the support email, also listed in the footer and FAQ of this page. For anything beyond the published rules, start with the <b>FAQ section</b> — and for account-specific questions, email support from the address you used at checkout so we can find your challenge fast.",
     actions:[{label:"Open the FAQ",act:"goto",target:"#faq"}]}}},
  {keys:["rule","rules"],
   reply:function(){return{html:"Every rule that can end your challenge is published on this page:<br>• <b>Profit target:</b> 10% of account<br>• <b>Max drawdown:</b> 8%, static, balance-based, measured end-of-day<br>• <b>Daily loss limit:</b> 4%, resets 4:00 PM ET<br>• <b>Consistency:</b> best day ≤ 40% of total profit<br>• <b>Sessions:</b> pre-market 4:00–9:30 AM ET, regular 9:30 AM–4:00 PM ET<br><br>Ask me about any one of them in detail, or open the transparency matrix for the side-by-side with industry fine print.",
@@ -2309,6 +2377,64 @@ function setOpen(open){
 fab.addEventListener("click",function(){setOpen(!panel.classList.contains("open"))});
 $("chatClose").addEventListener("click",function(){setOpen(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&panel.classList.contains("open"))setOpen(false)});
+})();
+</script>
+
+<script>var PAGE_ID = "homepage";</script>
+<script>
+/* ============================================================
+   MOMENTUM SIM — FIRST-PARTY CONVERSION EVENT LAYER (homepage)
+   Privacy-conscious by design:
+   - No third-party ad pixels. No external requests. No cookies.
+   - Events are pushed to window.msDataLayer (in-page only) and kept in a
+     capped log in the visitor's OWN browser localStorage ("ms_events").
+     Nothing is transmitted off the device by this code.
+   - Events recorded: landing_page_visit, challenge_selected, checkout_started.
+   - A PURCHASE IS NEVER RECORDED HERE. Clicking the checkout button is
+     "checkout_started" — nothing more. Completed purchases are verified ONLY
+     from Stripe (payment events / dashboard), reconciled per the Momentum Sim
+     ops runbook. Never count a click as a sale.
+   ============================================================ */
+window.msDataLayer = window.msDataLayer || [];
+function msTrack(event, data){
+  var e = {event:event, ts:new Date().toISOString(), page:PAGE_ID};
+  if(data){ for(var k in data){ e[k]=data[k]; } }
+  window.msDataLayer.push(e);
+  try{
+    var log = JSON.parse(localStorage.getItem('ms_events')||'[]');
+    log.push(e); if(log.length>200){ log = log.slice(-200); }
+    localStorage.setItem('ms_events', JSON.stringify(log));
+  }catch(err){}
+}
+(function(){
+  var q = new URLSearchParams(location.search);
+  msTrack('landing_page_visit', {
+    variant: PAGE_ID,
+    utm_source: q.get('utm_source')||'',
+    utm_medium: q.get('utm_medium')||'',
+    utm_campaign: q.get('utm_campaign')||''
+  });
+  function cfgState(){
+    var sizeBtn = document.querySelector('#sizeSeg button.active');
+    var planBtn = document.querySelector('#planSeg button.active');
+    var priceEl = document.getElementById('priceBig');
+    return {
+      plan_size: sizeBtn ? sizeBtn.textContent.trim() : '',
+      plan_type: planBtn ? (planBtn.getAttribute('data-plan')==='monthly' ? 'monthly_practice' : 'evaluation') : 'evaluation',
+      price: priceEl ? priceEl.textContent.replace(/[^0-9]/g,'') : ''
+    };
+  }
+  function onSelect(){
+    setTimeout(function(){ msTrack('challenge_selected', cfgState()); }, 0);
+  }
+  var sizeSeg = document.getElementById('sizeSeg');
+  var planSeg = document.getElementById('planSeg');
+  if(sizeSeg){ sizeSeg.addEventListener('click', onSelect); }
+  if(planSeg){ planSeg.addEventListener('click', onSelect); }
+  var startBtn = document.getElementById('startBtn');
+  if(startBtn){
+    startBtn.addEventListener('click', function(){ msTrack('checkout_started', cfgState()); });
+  }
 })();
 </script>
 </body>
