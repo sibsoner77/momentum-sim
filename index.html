@@ -546,7 +546,7 @@ table.msx-table td b{color:var(--text)}
       <a href="#faq">FAQ</a>
     </nav>
     <div class="header-cta">
-      <span class="header-price">From <b class="num" id="headerPrice">$179</b></span>
+      <span class="header-price">From <b class="num" id="headerPrice">$99</b></span>
       <a class="btn btn-sm" href="#challenge">Start a Challenge</a>
     </div>
   </div>
@@ -635,6 +635,7 @@ table.msx-table td b{color:var(--text)}
       </table>
     </div>
     <p style="color:var(--muted,#9AA6B8);font-size:14px;margin-top:14px">The Evaluation fee and the Monthly Practice fee are the only plan fees. All accounts are simulated; the fee buys evaluation access, not an investment. Pick a size in the <a href="#challenge" style="color:#00E59B">configurator</a> to start secure Stripe checkout. Adults 18+ only.</p>
+    <p style="color:var(--muted,#9AA6B8);font-size:14px;margin-top:8px">No deposits, ever: you never send trading money to Momentum Sim, and no customer funds are held, invested, or traded. If you earn a reward on a funded simulated account, Momentum Sim pays it from its own company funds — 80% share, first payout available day 14, $50 minimum, each payout approved and sent by the owner.</p>
   </div>
 </section>
 
@@ -1098,8 +1099,12 @@ table.msx-table td b{color:var(--text)}
         <div class="a"><p>No. Every account, balance, price feed, and trade on this platform is simulated and exists for education and evaluation practice only. Nothing here connects to a brokerage, executes real orders, or holds real funds — the full statement is in the footer of this page.</p><p>Treat strong simulated results as evidence of discipline and process, not as a promise of real-market returns.</p></div>
       </details>
       <details>
+        <summary>How are rewards paid if no real money is traded?<span class="chev">▾</span></summary>
+        <div class="a"><p>You never deposit money with Momentum Sim, and no customer funds are held, invested, or traded — every account and trade on this platform is simulated. Rewards work differently: when you bank profits on a funded simulated account, <b>Momentum Sim pays your 80% share from its own company funds</b>. That's why rewards are real money even though the trading isn't. First payout available on day 14, $50 minimum, and every payout is approved and sent by the owner personally.</p></div>
+      </details>
+      <details>
         <summary>How do I contact support?<span class="chev">▾</span></summary>
-        <div class="a"><p>Email us any time at <a href="mailto:joe@samedayjunkremovalnyc.com" style="color:#00E59B">joe@samedayjunkremovalnyc.com</a>. For account-specific questions, write from the email address you used at checkout so we can find your challenge quickly.</p></div>
+        <div class="a"><p>Email us any time at <a href="mailto:momentumsimofficial@gmail.com" style="color:#00E59B">momentumsimofficial@gmail.com</a>. For account-specific questions, write from the email address you used at checkout so we can find your challenge quickly.</p></div>
       </details>
     </div>
 
@@ -1122,9 +1127,10 @@ table.msx-table td b{color:var(--text)}
       </div>
     </div>
     <div class="foot-contact">
-      <p><strong>Support:</strong> <a href="mailto:joe@samedayjunkremovalnyc.com">joe@samedayjunkremovalnyc.com</a> — email us any time with questions about challenges, rules, or your account.</p>
+      <p><strong>Support:</strong> <a href="mailto:momentumsimofficial@gmail.com">momentumsimofficial@gmail.com</a> — email us any time with questions about challenges, rules, or your account.</p>
       <p>Momentum Sim · 42 Bergen Street, Brentwood, NY 11717</p>
       <p>Campaign pages: <a href="/prove-your-edge/">Prove Your Edge</a> · <a href="/take-the-challenge/">Take the Challenge</a> · <a href="/track-your-progress/">Track Your Progress</a></p>
+      <p>Policies: <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refund/">Refund Policy</a></p>
     </div>
     <div class="disclaimer">
       <p><strong>Disclaimer:</strong> Momentum Sim is an educational platform. All accounts, balances, prices, market feeds, and trades presented on this site and within its challenges, dashboards, calculators, and demo tables are 100% simulated for educational and evaluation purposes only. No real money is deposited, held, invested, or traded; no orders are routed to any brokerage or exchange, and there is no real-money brokerage execution of any kind. Simulated results are hypothetical, are generated for practice, and do not represent actual trading or guarantee future performance. Nothing on this site is financial, investment, or trading advice, and nothing here is an offer to buy or sell any security. Trading real markets involves substantial risk of loss; practice environments exist so you can learn those risks without capital at stake. Industry statistics referenced on this page (including approximate pass and payout rates) are general educational estimates drawn from commonly reported figures across the evaluation industry, are not specific to Momentum Sim, and should not be relied on as a promise of any individual outcome.</p>
@@ -1258,7 +1264,7 @@ function updateConfig(){
   $("startBtnSize").textContent=fmt(state.size).replace(",000","K").replace("$","$");
   $("startBtnSize").textContent="$"+(state.size/1000)+"K";
   $("startBtnPrice").textContent=fmt(price)+(state.plan==="monthly"?"/mo":"");
-  $("headerPrice").textContent=fmt(price)+(state.plan==="monthly"?"/mo":"");
+  $("headerPrice").textContent=fmt(PLANS[10000][state.plan])+(state.plan==="monthly"?"/mo":"");
   $("vizAcct").textContent=fmt(state.size);
   $("floorLabel").textContent=fmt(r.floor);
   $("ddScaleL").textContent="Floor "+fmt(r.floor);
@@ -2149,7 +2155,7 @@ var KB=[
  {keys:["pass rate","success rate","how many pass","odds","chances","most people pass","is it hard","hard to pass","easy to pass","difficulty","what percent pass"],
   reply:function(){return{html:"The figures cited on this page are industry-wide estimates, not Momentum Sim's own numbers: roughly <b>14%</b> of evaluation traders pass, and only about <b>7%</b> ever receive a payout. Most failures trace back to drawdown rules rather than bad entries — which is why every rule here is published upfront with calculators to check the math yourself."}}},
  {keys:["support","contact","email","human","person","phone","talk to someone","help desk","customer service","contact you","reach you","talk to a human","real person","support email","your email","email address","help me"],
-  reply:function(){return{html:"You can reach a human any time at <b>joe@samedayjunkremovalnyc.com</b> That\'s the support email, also listed in the footer and FAQ of this page. For anything beyond the published rules, start with the <b>FAQ section</b> — and for account-specific questions, email support from the address you used at checkout so we can find your challenge fast.",
+  reply:function(){return{html:"You can reach a human any time at <b>momentumsimofficial@gmail.com</b> That\'s the support email, also listed in the footer and FAQ of this page. For anything beyond the published rules, start with the <b>FAQ section</b> — and for account-specific questions, email support from the address you used at checkout so we can find your challenge fast.",
     actions:[{label:"Open the FAQ",act:"goto",target:"#faq"}]}}},
  {keys:["rule","rules","the rules","rule book","rulebook","terms","conditions","restrictions","fine print","policy","policies"],
   reply:function(){return{html:"Every rule that can end your challenge is published on this page:<br>• <b>Profit target:</b> 10% of account<br>• <b>Max drawdown:</b> 8%, static, balance-based, measured end-of-day<br>• <b>Daily loss limit:</b> 4%, resets 4:00 PM ET<br>• <b>Consistency:</b> best day ≤ 40% of total profit<br>• <b>Sessions:</b> pre-market 4:00–9:30 AM ET, regular 9:30 AM–4:00 PM ET<br><br>Ask me about any one of them in detail, or open the transparency matrix for the side-by-side with industry fine print.",
@@ -2164,31 +2170,31 @@ var KB=[
   reply:function(){return{html:"Pass the evaluation — hit the <b>+10% target</b> with no drawdown or daily-loss breach — and you advance to a <b>funded simulated account at the same size</b>, under the same rules. Banked profits there earn your <b>80% reward share</b>: first request on <b>day 14</b>, <b>$50 minimum</b>. Nothing is guaranteed — it all depends on your simulated performance inside the rules.",
     actions:[{label:"See the Path to Funded",act:"goto",target:"#funded"}]}}},
  {keys:["refund","refunds","money back","get my money back","chargeback","charged twice","duplicate charge","billing mistake","return my money","refund policy"],
-  reply:function(){return{html:"Refund terms aren't published on this page yet, so I won't invent them. For anything about a charge — a purchase you didn't mean to make, a duplicate charge, a billing mistake — email <b>joe@samedayjunkremovalnyc.com</b> from the email you used at checkout and a human will sort it out with you.",
+  reply:function(){return{html:"Refund terms aren't published on this page yet, so I won't invent them. For anything about a charge — a purchase you didn't mean to make, a duplicate charge, a billing mistake — email <b>momentumsimofficial@gmail.com</b> from the email you used at checkout and a human will sort it out with you.",
     actions:[{label:"Open the FAQ",act:"goto",target:"#faq"}]}}},
  {keys:["cancel","cancellation","unsubscribe","stop my subscription","cancel my","pause my","renew","renewal","auto renew","billing cycle","manage my subscription"],
-  reply:function(){return{html:"For a Monthly Practice Pass, cancellations and billing changes are handled by support — email <b>joe@samedayjunkremovalnyc.com</b> from your checkout email and we'll take care of it. The One-Time Evaluation isn't a subscription, so there's nothing running to cancel on that side.",
+  reply:function(){return{html:"For a Monthly Practice Pass, cancellations and billing changes are handled by support — email <b>momentumsimofficial@gmail.com</b> from your checkout email and we'll take care of it. The One-Time Evaluation isn't a subscription, so there's nothing running to cancel on that side.",
     actions:[{label:"Open the FAQ",act:"goto",target:"#faq"}]}}},
  {keys:["chart","charts","stock chart","ticker","search a stock","stock search","search for a stock","find a ticker","look up","tradingview","stock price","quote","top gainers","find a stock"],
   reply:function(){return{html:"The market board is in the <b>Pre-Market Movers</b> section: a live TradingView board of today's top US gainers, plus a ticker search at the top of the section — type any symbol (NVDA, AAPL, SENS…) and its real chart loads right on this page. The market data is real; the challenge accounts are simulated.",
     actions:[{label:"Open the market board",act:"goto",target:"#movers"}]}}},
  {keys:["login","log in","sign in","my account","my dashboard","account access","where is my account","username","password","member login"],
-  reply:function(){return{html:"There's no separate member login on this page — your challenge is tied to your purchase. After checkout, keep your Stripe receipt email; it's your proof of purchase. Anything account-related — access, a plan change, a lost receipt — email <b>joe@samedayjunkremovalnyc.com</b> from your checkout email and support will get you sorted.",
+  reply:function(){return{html:"There's no separate member login on this page — your challenge is tied to your purchase. After checkout, keep your Stripe receipt email; it's your proof of purchase. Anything account-related — access, a plan change, a lost receipt — email <b>momentumsimofficial@gmail.com</b> from your checkout email and support will get you sorted.",
     actions:[{label:"Open the FAQ",act:"goto",target:"#faq"}]}}},
  {keys:["what can i trade","instruments","trade stocks","trade options","trade futures","trade forex","trade crypto","can i trade","which markets"],
   reply:function(){return{html:"Momentum Sim is built around <b>US stock momentum</b> — the boards track US gainers, the sessions are the pre-market and regular US hours, and the chart search pulls any US ticker. And it's all simulated: no real orders are placed in any market, on any instrument.",
     actions:[{label:"Open the market board",act:"goto",target:"#movers"}]}}},
  {keys:["time limit","how long do i have","deadline","expire","expires","expiration","minimum days","min days","minimum trading days","minimum number","number of days","trading days","how many days","days to pass","duration","time frame","timeframe"],
-  reply:function(){return{html:"The page doesn't publish an evaluation time limit or a minimum-trading-days rule, so I won't invent one. The published pass rules are the <b>+10% target</b>, the <b>8% static drawdown floor</b>, the <b>4% daily loss limit</b>, and the <b>best-day ≤ 40%</b> consistency cap. If a detail isn't on the page, support can confirm it at <b>joe@samedayjunkremovalnyc.com</b>.",
+  reply:function(){return{html:"The page doesn't publish an evaluation time limit or a minimum-trading-days rule, so I won't invent one. The published pass rules are the <b>+10% target</b>, the <b>8% static drawdown floor</b>, the <b>4% daily loss limit</b>, and the <b>best-day ≤ 40%</b> consistency cap. If a detail isn't on the page, support can confirm it at <b>momentumsimofficial@gmail.com</b>.",
     actions:[{label:"See the transparency matrix",act:"goto",target:"#rules"}]}}},
  {keys:["thanks","thank you","thx","appreciate it","awesome","perfect","got it","sounds good"],
   reply:function(){return{html:"Anytime — that's what I'm here for. Ask me about rules, pricing, payouts, scaling, or Momentum Mode whenever you're ready.",
     actions:[{label:"See the challenges",act:"goto",target:"#challenge"}]}}},
  {keys:["who are you","your name","are you a robot","are you ai","are you real","are you human","what are you"],
-  reply:function(){return{html:"I'm the <b>Momentum Assistant</b> — the on-page co-pilot for Momentum Sim. I answer from what's published on this page: the rules, pricing, payouts, scaling, Momentum Mode, resets, and session hours. For anything beyond the page, a human is at <b>joe@samedayjunkremovalnyc.com</b>.",
+  reply:function(){return{html:"I'm the <b>Momentum Assistant</b> — the on-page co-pilot for Momentum Sim. I answer from what's published on this page: the rules, pricing, payouts, scaling, Momentum Mode, resets, and session hours. For anything beyond the page, a human is at <b>momentumsimofficial@gmail.com</b>.",
     actions:[{label:"Open the FAQ",act:"goto",target:"#faq"}]}}}
 ];
-var FALLBACK={html:"I want to give you a straight answer, not a guess — that one's outside what this page publishes, so I won't invent it. Here's what I can answer cold: <b>pricing &amp; plans</b>, the <b>profit target</b>, <b>drawdown &amp; daily-loss rules</b>, <b>payouts &amp; the 80% split</b>, <b>scaling</b>, <b>Momentum Mode</b>, <b>resets</b>, and <b>session hours</b>. Tap a topic below, try me with different words — or email a human at <b>joe@samedayjunkremovalnyc.com</b>.",
+var FALLBACK={html:"I want to give you a straight answer, not a guess — that one's outside what this page publishes, so I won't invent it. Here's what I can answer cold: <b>pricing &amp; plans</b>, the <b>profit target</b>, <b>drawdown &amp; daily-loss rules</b>, <b>payouts &amp; the 80% split</b>, <b>scaling</b>, <b>Momentum Mode</b>, <b>resets</b>, and <b>session hours</b>. Tap a topic below, try me with different words — or email a human at <b>momentumsimofficial@gmail.com</b>.",
   actions:[{label:"See pricing & plans",act:"goto",target:"#challenge"},{label:"How payouts work",act:"goto",target:"#funded"},{label:"Open the FAQ",act:"goto",target:"#faq"},{label:"Help me pick a plan",act:"start-picker"}]};
 
 function detectSize(q){
