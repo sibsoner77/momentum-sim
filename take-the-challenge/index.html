@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Take the Challenge — Simulated Trading Evaluation | Momentum Sim</title>
+<meta name="description" content="Take the Momentum Sim challenge: a simulated trading evaluation with a 10% target, published drawdown rules, and a funded simulated account when you pass.">
+<style>
+:root{--bg:#0B0E14;--bg2:#0E121C;--panel:#111827;--line:#1E293B;--txt:#E8EDF5;--mut:#9AA6B8;--grn:#00E59B;--blu:#4DA3FF;--red:#FF4D6A;--amb:#FFB84D}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+img,svg{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.strip{background:#04150D;color:var(--grn);text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.02em;padding:9px 14px;border-bottom:1px solid #0c2b1c}
+header.site{position:sticky;top:0;background:rgba(11,14,20,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0}
+.logo{font-weight:800;letter-spacing:.06em;font-size:19px;color:var(--txt);text-decoration:none}
+.logo span{color:var(--grn)}
+.navlinks{display:flex;gap:18px;flex-wrap:wrap}
+.navlinks a{color:var(--mut);text-decoration:none;font-size:15px;font-weight:600}
+.navlinks a:hover{color:var(--txt)}
+.hero{padding:56px 0 34px;text-align:center;background:radial-gradient(720px 340px at 50% -60px,rgba(0,229,155,.13),transparent 70%)}
+.kicker{color:var(--blu);font-weight:700;letter-spacing:.22em;font-size:13px;text-transform:uppercase}
+h1{font-size:clamp(38px,8.5vw,64px);line-height:1.04;font-weight:900;letter-spacing:.01em;margin:14px 0 8px}
+.slogan{color:var(--grn);font-weight:800;letter-spacing:.14em;font-size:clamp(13px,3.4vw,17px);text-transform:uppercase}
+.hero p.sub{color:var(--mut);max-width:680px;margin:20px auto 0;font-size:18px}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 26px;border-radius:12px;font-weight:800;font-size:16.5px;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn-grn{background:var(--grn);color:#04150D}
+.btn-ghost{background:transparent;color:var(--txt);border-color:var(--line)}
+.simnote{margin-top:16px;color:var(--mut);font-size:14px}
+section{padding:44px 0}
+h2{font-size:clamp(26px,5.6vw,36px);font-weight:850;line-height:1.15;margin-bottom:10px}
+.lede{color:var(--mut);max-width:720px;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:1fr 1fr 1fr}.grid.c4{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.grid.c4{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:18px;margin-bottom:7px}
+.card p{color:var(--mut);font-size:15.5px}
+.card .ic{font-size:22px;color:var(--grn);font-weight:900;margin-bottom:8px}
+.steps{counter-reset:step}
+.step .num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--grn);color:#04150D;font-weight:900;align-items:center;justify-content:center;margin-bottom:10px}
+.toggle{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:5px;gap:5px;margin-bottom:22px;flex-wrap:wrap}
+.toggle button{border:0;background:transparent;color:var(--mut);font-weight:700;font-size:15px;padding:11px 20px;border-radius:999px;cursor:pointer;min-height:48px}
+.toggle button.on{background:var(--grn);color:#04150D}
+.plan{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px;cursor:pointer;position:relative}
+.plan.sel{border-color:var(--grn);box-shadow:0 0 0 1px var(--grn)}
+.plan .size{font-size:26px;font-weight:900}
+.plan .pop{position:absolute;top:-11px;right:16px;background:var(--amb);color:#231600;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;letter-spacing:.04em}
+.plan .price{font-size:34px;font-weight:900}
+.plan .price small{font-size:15px;color:var(--mut);font-weight:600}
+.plan ul{list-style:none;color:var(--mut);font-size:15px;display:grid;gap:5px;margin:6px 0 12px}
+.plan ul li::before{content:"\2713  ";color:var(--grn);font-weight:900}
+.plan .btn{margin-top:auto;width:100%}
+.rules{list-style:none;display:grid;gap:12px}
+.rules li{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--grn);border-radius:12px;padding:16px 18px}
+.rules b{color:var(--txt)}
+.rules span{color:var(--mut)}
+.mode{background:linear-gradient(135deg,rgba(77,163,255,.14),rgba(0,229,155,.10));border:1px solid var(--blu);border-radius:18px;padding:26px}
+.mode h3{font-size:22px;margin-bottom:8px}
+.mode p{color:var(--mut)}
+.mode .nums{display:flex;gap:26px;flex-wrap:wrap;margin-top:14px}
+.mode .nums div b{display:block;font-size:28px;color:var(--txt)}
+.mode .nums div span{color:var(--mut);font-size:14px}
+details{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+details+details{margin-top:10px}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+details p{color:var(--mut);margin-top:8px;font-size:15.5px}
+.risk{border:1px solid var(--amb);border-radius:16px;padding:22px;background:rgba(255,184,77,.05)}
+.risk p{color:var(--mut);font-size:15px}
+.risk p+p{margin-top:10px}
+footer.site{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:14px}
+footer.site p+p{margin-top:9px}
+footer.site a{color:var(--mut)}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<div class="strip">100% SIMULATED TRADING — NO REAL MONEY IS TRADED. MOMENTUM SIM IS A TRADING-SKILLS EVALUATION, NOT AN INVESTMENT.</div>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="https://momentumsimofficial.com/">MOMENTUM<span>SIM</span></a>
+<nav class="navlinks"><a href="#pricing">Pricing</a><a href="#rules">Rules</a><a href="#faq">FAQ</a><a href="https://momentumsimofficial.com/">Main site</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<div class="kicker">Momentum Sim — Simulated Trading Challenges</div>
+<h1>TAKE THE CHALLENGE</h1>
+<div class="slogan">Your Strategy. Your Discipline. Your Momentum.</div>
+<p class="sub">One clear target. Rules you can read before you pay. The same dashboard in the evaluation and the funded stage. Pick your simulated account size, trade the evaluation on live market data, and pass once to advance — it's that direct.</p>
+<div class="cta-row">
+<a class="btn btn-grn" href="#pricing">See the Challenges</a>
+<a class="btn btn-ghost" href="#rules">Read the Rules First</a>
+</div>
+<p class="simnote">Simulated accounts from $10K to $100K · Every rule published before you pay · 18+</p>
+</div></div>
+
+<section><div class="wrap">
+<h2>Why traders choose Momentum Sim</h2>
+<p class="lede">A prop-firm-style evaluation with the numbers on the table: one target, a static drawdown floor, a daily loss limit, and a reward program written down in plain language.</p>
+
+<div class="grid c4">
+<div class="card"><div class="ic">&#10003;</div><h3>100% simulated challenges</h3><p>Real market data, simulated accounts. You risk the evaluation fee — never a trading bankroll.</p></div>
+<div class="card"><div class="ic">&#10003;</div><h3>10% evaluation target</h3><p>One clear profit target: +10% on your simulated account. Hit it inside the rules and you pass.</p></div>
+<div class="card"><div class="ic">&#10003;</div><h3>80% reward share</h3><p>Pass and trade the funded simulated account: 80% of banked profits are yours as real-money rewards, under the published terms.</p></div>
+<div class="card"><div class="ic">&#10003;</div><h3>Progress tracking</h3><p>A live rule dashboard tracks your balance against the target in real time — no end-of-month surprises.</p></div>
+<div class="card"><div class="ic">&#10003;</div><h3>Drawdown monitoring</h3><p>Your static drawdown floor and daily loss buffer are always on screen. The floor never trails up behind you.</p></div>
+<div class="card"><div class="ic">&#10003;</div><h3>Scaling opportunities</h3><p>Bank +10% on the funded account and it scales up 25% — step by step, up to a $100K simulated account.</p></div>
+<div class="card"><div class="ic">&#10003;</div><h3>Momentum Mode</h3><p>An optional faster format: a +3% daily target pace with a hard &minus;1.5% daily risk line.</p></div>
+<div class="card"><div class="ic">&#10003;</div><h3>Rules shown upfront</h3><p>Every limit is published before you pay — target, drawdown, daily loss, consistency rule. Nothing recalculated behind your back.</p></div>
+</div>
+
+</div></section>
+
+
+<section><div class="wrap">
+<h2>What the evaluation actually feels like</h2>
+<p class="lede">No fine-print gauntlet. You trade a simulated account on live market data, against limits you read before you paid, on the same dashboard you'll use when funded.</p>
+<div class="grid c3">
+<div class="card"><h3>Preview the exact math</h3><p>Before you start, you see your personal numbers: your dollar target, your drawdown floor, your daily loss limit — calculated from your account size, in the open.</p></div>
+<div class="card"><h3>One pass and you're done</h3><p>Pass once and the evaluation is complete. You advance to the funded simulated account at the same size — no second phase, no re-qualifying.</p></div>
+<div class="card"><h3>A bad day isn't the end of you</h3><p>If a day goes wrong and a limit is hit, the challenge ends — and a reset or a fresh evaluation is available whenever you're ready, under the identical rules.</p></div>
+</div>
+</div></section>
+
+
+<section><div class="wrap">
+<h2>How it works</h2>
+<p class="lede">Three steps, defined upfront — the same process for every account size.</p>
+
+<div class="grid c3 steps">
+<div class="card step"><span class="num">1</span><h3>Take the evaluation</h3><p>Pick a simulated account size — $10K, $25K, $50K or $100K — and trade the evaluation: reach the +10% target without breaking the drawdown or daily-loss rules.</p></div>
+<div class="card step"><span class="num">2</span><h3>Get funded (simulated)</h3><p>Pass and you advance to a funded simulated account at the same size you qualified on, with the same published rules and the same dashboard.</p></div>
+<div class="card step"><span class="num">3</span><h3>Earn rewards &amp; scale</h3><p>Bank profits on the funded account and keep an 80% share as real-money rewards — first request available on day 14, $50 minimum. Every banked +10% scales your account up 25%, to a $100K cap.</p></div>
+</div>
+
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<h2>Challenge pricing</h2>
+<p class="lede">Choose a one-time evaluation, or monthly practice on the same rules. Prices and rules are identical to the main Momentum Sim site — checkout is secure Stripe payment.</p>
+<div class="toggle" role="group" aria-label="Plan type">
+<button type="button" data-type="eval" class="on">One-Time Evaluation</button>
+<button type="button" data-type="monthly">Monthly Practice</button>
+</div>
+<div class="grid c4">
+<article class="plan" data-label="$10K" data-eval-price="99" data-eval-link="https://buy.stripe.com/7sY9AScLqcPze5ddjpcjS00" data-monthly-price="39" data-monthly-link="https://buy.stripe.com/5kQeVc9zeaHr1ircflcjS04">
+
+<div class="size">$10K <span style="color:var(--mut);font-size:15px;font-weight:600">simulated account</span></div>
+<div class="price">$99 <small>one-time</small></div>
+<ul>
+<li>Profit target: $1,000 (10%)</li>
+<li>Max drawdown: $800 (8%, static floor)</li>
+<li>Daily loss limit: $400 (4%)</li>
+<li>Leverage up to 10:1 intraday</li>
+<li>Funded stage at the same size if you pass</li>
+</ul>
+<a class="btn btn-grn buy" href="https://buy.stripe.com/7sY9AScLqcPze5ddjpcjS00" data-size="$10K" data-ptype="evaluation" data-price="99" rel="noopener">Start the $10K Challenge</a>
+</article>
+<article class="plan sel" data-label="$25K" data-eval-price="179" data-eval-link="https://buy.stripe.com/bJe00i9zeaHr0ena7dcjS01" data-monthly-price="69" data-monthly-link="https://buy.stripe.com/6oUfZgcLq16R7GP6V1cjS05">
+<div class="pop">MOST POPULAR</div>
+<div class="size">$25K <span style="color:var(--mut);font-size:15px;font-weight:600">simulated account</span></div>
+<div class="price">$179 <small>one-time</small></div>
+<ul>
+<li>Profit target: $2,500 (10%)</li>
+<li>Max drawdown: $2,000 (8%, static floor)</li>
+<li>Daily loss limit: $1,000 (4%)</li>
+<li>Leverage up to 15:1 intraday</li>
+<li>Funded stage at the same size if you pass</li>
+</ul>
+<a class="btn btn-grn buy" href="https://buy.stripe.com/bJe00i9zeaHr0ena7dcjS01" data-size="$25K" data-ptype="evaluation" data-price="179" rel="noopener">Start the $25K Challenge</a>
+</article>
+<article class="plan" data-label="$50K" data-eval-price="299" data-eval-link="https://buy.stripe.com/14A6oG7r63eZd19939cjS02" data-monthly-price="119" data-monthly-link="https://buy.stripe.com/4gM28q5iY8zjbX54MTcjS06">
+
+<div class="size">$50K <span style="color:var(--mut);font-size:15px;font-weight:600">simulated account</span></div>
+<div class="price">$299 <small>one-time</small></div>
+<ul>
+<li>Profit target: $5,000 (10%)</li>
+<li>Max drawdown: $4,000 (8%, static floor)</li>
+<li>Daily loss limit: $2,000 (4%)</li>
+<li>Leverage up to 20:1 intraday</li>
+<li>Funded stage at the same size if you pass</li>
+</ul>
+<a class="btn btn-grn buy" href="https://buy.stripe.com/14A6oG7r63eZd19939cjS02" data-size="$50K" data-ptype="evaluation" data-price="299" rel="noopener">Start the $50K Challenge</a>
+</article>
+<article class="plan" data-label="$100K" data-eval-price="549" data-eval-link="https://buy.stripe.com/28E9AS7r64j37GPdjpcjS03" data-monthly-price="199" data-monthly-link="https://buy.stripe.com/3cI6oG12IaHr7GP5QXcjS07">
+
+<div class="size">$100K <span style="color:var(--mut);font-size:15px;font-weight:600">simulated account</span></div>
+<div class="price">$549 <small>one-time</small></div>
+<ul>
+<li>Profit target: $10,000 (10%)</li>
+<li>Max drawdown: $8,000 (8%, static floor)</li>
+<li>Daily loss limit: $4,000 (4%)</li>
+<li>Leverage up to 25:1 intraday</li>
+<li>Funded stage at the same size if you pass</li>
+</ul>
+<a class="btn btn-grn buy" href="https://buy.stripe.com/28E9AS7r64j37GPdjpcjS03" data-size="$100K" data-ptype="evaluation" data-price="549" rel="noopener">Start the $100K Challenge</a>
+</article>
+</div>
+<p class="simnote">Tap a card to select it. Checkout opens on Stripe's secure payment page. All accounts are simulated; the fee buys evaluation access, not an investment.</p>
+</div></section>
+
+<section id="rules"><div class="wrap">
+<h2>The rules, in plain language</h2>
+<p class="lede">These are the exact rules your dashboard enforces — the same rules published on the main site. Read them before you pay, not after.</p>
+
+<ul class="rules">
+<li><b>Profit target: +10%.</b> <span>Reach +10% on your simulated evaluation account — for example $2,500 on a $25K account — with no rule breach and you pass.</span></li>
+<li><b>Maximum drawdown: 8%, static.</b> <span>Your floor is set from your starting balance and never trails upward. If your balance touches the floor, the challenge ends.</span></li>
+<li><b>Daily loss limit: 4%.</b> <span>Lose 4% in a single day and the challenge ends. The daily limit resets at 4:00 PM ET. Drawdown is balance-based and checked end-of-day.</span></li>
+<li><b>Consistency rule: best day &le; 40%.</b> <span>No single day can account for more than 40% of your total profit. Steady trading passes; one lucky spike does not.</span></li>
+<li><b>Funded stage.</b> <span>Pass and you trade a funded simulated account at the same size, under the same rules. Rewards: 80% of banked profits to you, first request on day 14, $50 minimum.</span></li>
+<li><b>Scaling.</b> <span>Every +10% you bank on the funded account grows it by 25%, up to the $100,000 maximum size. Payout terms do not change as you scale.</span></li>
+<li><b>If a rule is broken.</b> <span>The challenge ends that day. A reset or a new evaluation is available — the rules are identical every time you run it.</span></li>
+</ul>
+
+<div style="height:18px"></div>
+
+<div class="mode">
+<h3>Momentum Mode — the faster format</h3>
+<p>For traders who work best against a daily line: Momentum Mode runs your challenge against a daily target pace and a hard daily risk threshold. Break the daily risk line and the challenge ends that day — no exceptions, no netting it back.</p>
+<div class="nums">
+<div><b>+3%</b><span>Daily target pace</span></div>
+<div><b>&minus;1.5%</b><span>Daily risk threshold</span></div>
+<div><b>Same dashboard</b><span>Buffers and floor tracked live</span></div>
+</div>
+</div>
+
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2>Questions, answered straight</h2>
+<p class="lede">No hype answers. If it's not written here or on the main site, don't assume it.</p>
+
+<details><summary>Is this real-money trading?</summary><p>No. Every Momentum Sim account is simulated. Charts use real market data, but no real money is traded, no positions are placed in any market, and this is not an investment, a brokerage account, or financial advice. It is a skills evaluation with published rules.</p></details>
+<details><summary>What exactly do I get when I pass?</summary><p>You advance to a funded simulated account at the same size you qualified on — pass on $25K, trade funded on $25K. Banked profits on that account earn you an 80% share paid as real-money rewards under the program terms: first request available on day 14 of the funded account, $50 minimum per request. Passing and payouts are never guaranteed — they depend entirely on your simulated performance inside the rules.</p></details>
+<details><summary>What are the rules, in one place?</summary><p>+10% profit target. 8% maximum drawdown on a static floor that never trails. 4% daily loss limit, resetting 4:00 PM ET. Your best day can be at most 40% of your total profit. The full plain-language rules are in the Rules section of this page — the same rules your dashboard enforces.</p></details>
+<details><summary>What happens if I break a rule?</summary><p>The challenge ends on the day of the breach, and the dashboard shows you exactly which limit was hit and by how much. You can start a reset or a new evaluation whenever you're ready — the rules don't change between attempts.</p></details>
+<details><summary>How does scaling work?</summary><p>On the funded simulated account, every time you bank +10% profit while staying inside the rules, your account size grows by 25% — $25K becomes $31.25K, and so on — up to the $100,000 maximum. Your 80% reward share and payout terms stay the same at every size.</p></details>
+<details><summary>Who is this for?</summary><p>Adults (18+) who want to test their trading discipline against fixed, published limits in a simulated environment before risking real capital anywhere. If you are looking for guaranteed income, signals, or someone to trade for you, this is not that — and we won't pretend otherwise.</p></details>
+
+</div></section>
+
+<section><div class="wrap">
+
+<div class="risk">
+<p><b style="color:var(--txt)">Risk &amp; simulated-trading disclosure.</b> Momentum Sim is a simulated trading evaluation. All accounts, balances, trades and profits inside the platform are simulated; no real money is traded and nothing here is an investment, a security, or financial advice. Simulated performance has inherent limitations — it does not reflect the impact of real-market liquidity, fees, or trader psychology, and it is not a guarantee or prediction of any future result, simulated or real.</p>
+<p>Evaluation and practice fees purchase access to the simulated evaluation and its dashboard for the plan you select. Passing an evaluation is not guaranteed. Reward payouts are not guaranteed: they are paid only on banked profits from a funded simulated account, only after the program's rules, timing (first request day 14) and minimums ($50) are met, and only per the program terms published on momentumsimofficial.com. Most trading involves substantial risk of loss in real markets; never trade real money you cannot afford to lose.</p>
+</div>
+
+<div class="cta-row"><a class="btn btn-grn" href="#pricing">Prove It — See the Challenges</a></div>
+</div></section>
+
+
+<footer class="site"><div class="wrap">
+<p><b style="color:var(--txt)">MOMENTUM SIM</b> — Simulated trading challenges. <a href="https://momentumsimofficial.com/">momentumsimofficial.com</a></p>
+<p>100% simulated trading. All Momentum Sim accounts are simulated accounts; no real money is traded on the platform. Funded accounts are simulated accounts, and reward payouts are real money paid on that simulated performance under the program terms. Nothing on this page is a promise or guarantee of profits, passing an evaluation, or receiving a payout.</p>
+<p>Momentum Sim · 42 Bergen Street, Brentwood, NY 11717 · For adults 18+ only.</p>
+<p><a href="https://momentumsimofficial.com/">Main site</a> · <a href="#pricing">Challenges &amp; pricing</a> · <a href="#rules">Rules</a> · <a href="#faq">FAQ</a></p>
+</div></footer>
+
+<script>var PAGE_ID = "take-the-challenge";</script>
+<script>
+/* ============================================================
+   MOMENTUM SIM — FIRST-PARTY CONVERSION EVENT LAYER
+   Privacy-conscious by design:
+   - No third-party ad pixels. No external requests. No cookies.
+   - Events are pushed to window.msDataLayer (in-page only) and kept in a
+     capped log in the visitor's OWN browser localStorage ("ms_events").
+     Nothing is transmitted off the device by this code.
+   - Events recorded: landing_page_visit, challenge_selected, checkout_started.
+   - A PURCHASE IS NEVER RECORDED HERE. Clicking a checkout button is
+     "checkout_started" — nothing more. Completed purchases are verified ONLY
+     from Stripe (payment events / dashboard), reconciled per the Momentum Sim
+     ops runbook. Never count a click as a sale.
+   ============================================================ */
+window.msDataLayer = window.msDataLayer || [];
+function msTrack(event, data){
+  var e = {event:event, ts:new Date().toISOString(), page:PAGE_ID};
+  if(data){ for(var k in data){ e[k]=data[k]; } }
+  window.msDataLayer.push(e);
+  try{
+    var log = JSON.parse(localStorage.getItem('ms_events')||'[]');
+    log.push(e); if(log.length>200){ log = log.slice(-200); }
+    localStorage.setItem('ms_events', JSON.stringify(log));
+  }catch(err){}
+}
+(function(){
+  var q = new URLSearchParams(location.search);
+  msTrack('landing_page_visit', {
+    variant: PAGE_ID,
+    utm_source: q.get('utm_source')||'',
+    utm_medium: q.get('utm_medium')||'',
+    utm_campaign: q.get('utm_campaign')||''
+  });
+})();
+</script>
+<script>
+(function(){
+  var toggleBtns = document.querySelectorAll('.toggle button');
+  var plans = document.querySelectorAll('.plan');
+  function setType(type){
+    toggleBtns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-type')===type); });
+    plans.forEach(function(p){
+      var priceEl = p.querySelector('.price');
+      var btn = p.querySelector('.buy');
+      if(type==='eval'){
+        priceEl.innerHTML = '$'+p.getAttribute('data-eval-price')+' <small>one-time</small>';
+        btn.setAttribute('href', p.getAttribute('data-eval-link'));
+        btn.setAttribute('data-price', p.getAttribute('data-eval-price'));
+        btn.setAttribute('data-ptype','evaluation');
+        btn.textContent = 'Start the '+p.getAttribute('data-label')+' Challenge';
+      } else {
+        priceEl.innerHTML = '$'+p.getAttribute('data-monthly-price')+' <small>/month practice</small>';
+        btn.setAttribute('href', p.getAttribute('data-monthly-link'));
+        btn.setAttribute('data-price', p.getAttribute('data-monthly-price'));
+        btn.setAttribute('data-ptype','monthly_practice');
+        btn.textContent = 'Start '+p.getAttribute('data-label')+' Monthly Practice';
+      }
+    });
+  }
+  toggleBtns.forEach(function(b){ b.addEventListener('click', function(){ setType(b.getAttribute('data-type')); }); });
+  plans.forEach(function(p){
+    p.addEventListener('click', function(ev){
+      if(ev.target.closest('a')){ return; }
+      plans.forEach(function(x){ x.classList.remove('sel'); });
+      p.classList.add('sel');
+      var btn = p.querySelector('.buy');
+      msTrack('challenge_selected', {
+        plan_size: p.getAttribute('data-label'),
+        plan_type: btn.getAttribute('data-ptype')||'evaluation',
+        price: btn.getAttribute('data-price')||''
+      });
+    });
+  });
+  document.querySelectorAll('.buy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      msTrack('checkout_started', {
+        plan_size: btn.getAttribute('data-size'),
+        plan_type: btn.getAttribute('data-ptype')||'evaluation',
+        price: btn.getAttribute('data-price')||''
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
